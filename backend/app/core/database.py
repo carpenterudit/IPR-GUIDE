@@ -29,7 +29,7 @@ def create_postgres_engine(settings: Settings | None = None) -> Engine:
         pool_timeout=cfg.db_pool_timeout,
         pool_recycle=cfg.db_pool_recycle,
         pool_pre_ping=True,
-        connect_args={"connect_timeout": 2},
+        connect_args={"connect_timeout": 5},
         future=True,
     )
 

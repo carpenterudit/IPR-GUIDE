@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_BACKEND_ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 
 
 def _validate_postgres_url(value: str, field_name: str) -> str:
@@ -35,16 +38,20 @@ class Settings(BaseSettings):
     """Validated runtime settings loaded from environment variables or .env."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(_BACKEND_ENV_FILE, ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
+        populate_by_name=True,
     )
 
     # Application metadata
     app_name: str = Field(default="IPR Guide", min_length=1)
     app_version: str = Field(default="0.1.0", min_length=1)
-    app_env: Literal["development", "testing", "staging", "production"] = "development"
+    app_env: Literal["development", "testing", "staging", "production"] = Field(
+        default="development",
+        validation_alias=AliasChoices("APP_ENV", "ENVIRONMENT"),
+    )
     debug: bool = False
     api_v1_prefix: str = "/api/v1"
 
@@ -133,7 +140,11 @@ class Settings(BaseSettings):
     pipeline_stale_timeout_seconds: int = Field(default=900, ge=10, le=86400)
 
     # SMTP Email Delivery for Password Reset (M10)
-    frontend_base_url: str = Field(default="http://localhost:5173", min_length=1)
+    frontend_base_url: str = Field(
+        default="http://localhost:5173",
+        min_length=1,
+        validation_alias=AliasChoices("FRONTEND_BASE_URL", "FRONTEND_URL"),
+    )
     smtp_enabled: bool = False
     smtp_host: str = ""
     smtp_port: int = Field(default=587, ge=1, le=65535)
@@ -183,6 +194,10 @@ class Settings(BaseSettings):
     def validate_production_secret(self) -> "Settings":
         if self.smtp_use_tls and self.smtp_use_ssl:
             raise ValueError("SMTP_USE_TLS and SMTP_USE_SSL cannot both be true.")
+        if self.refresh_cookie_samesite == "none" and not self.refresh_cookie_secure:
+            raise ValueError(
+                "REFRESH_COOKIE_SECURE must be true when REFRESH_COOKIE_SAMESITE=none."
+            )
         if self.app_env == "production":
             if "change-this" in self.secret_key.lower() or len(self.secret_key.strip()) < 32:
                 raise ValueError(
@@ -199,8 +214,12 @@ class Settings(BaseSettings):
             return []
         if raw.startswith("["):
             parsed = json.loads(raw)
-            return [str(item).strip() for item in parsed if str(item).strip()]
-        return [item.strip() for item in raw.split(",") if item.strip()]
+            return [
+                str(item).strip().rstrip("/")
+                for item in parsed
+                if str(item).strip()
+            ]
+        return [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
 
 
 @lru_cache(maxsize=1)

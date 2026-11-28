@@ -52,15 +52,19 @@ services:
     environment:
       APP_ENV: ${APP_ENV:-production}
       DEBUG: ${DEBUG:-false}
+      PORT: ${PORT:-8000}
       SECRET_KEY: ${SECRET_KEY:-replace-this-with-a-random-32-plus-char-production-secret}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
       FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:3000}
       REFRESH_COOKIE_SECURE: ${REFRESH_COOKIE_SECURE:-false}
+      REFRESH_COOKIE_SAMESITE: ${REFRESH_COOKIE_SAMESITE:-lax}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ipr_user}:${POSTGRES_PASSWORD:-ipr_pass}@postgres:5432/${POSTGRES_DB:-ipr_guide}
       REDIS_URL: redis://redis:6379/0
       RATE_LIMIT_BACKEND: ${RATE_LIMIT_BACKEND:-redis}
       LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      AI_ALLOW_FALLBACK: ${AI_ALLOW_FALLBACK:-true}
       ENABLE_OPENALEX: ${ENABLE_OPENALEX:-true}
       ENABLE_CROSSREF: ${ENABLE_CROSSREF:-true}
       ENABLE_ARXIV: ${ENABLE_ARXIV:-true}
@@ -90,6 +94,8 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-}
     container_name: ipr_guide_frontend
     restart: unless-stopped
     depends_on:

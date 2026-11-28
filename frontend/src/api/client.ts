@@ -1,6 +1,14 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { ApiErrorEnvelope, AuthTokenResponse } from "../types/api";
 
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL ?? "").trim().replace(/\/+$/, "");
+
+export const API_BASE_URL = rawApiBase
+  ? rawApiBase.endsWith("/api/v1")
+    ? rawApiBase
+    : `${rawApiBase}/api/v1`
+  : "/api/v1";
+
 let inMemoryAccessToken: string | null = null;
 let refreshPromise: Promise<string | null> | null = null;
 
@@ -13,7 +21,7 @@ export function getAccessToken(): string | null {
 }
 
 export const apiClient = axios.create({
-  baseURL: "/api/v1",
+  baseURL: API_BASE_URL,
   withCredentials: true,
 });
 
@@ -51,7 +59,7 @@ apiClient.interceptors.response.use(
       try {
         if (!refreshPromise) {
           refreshPromise = axios
-            .post<AuthTokenResponse>("/api/v1/auth/refresh", null, {
+            .post<AuthTokenResponse>(`${API_BASE_URL}/auth/refresh`, null, {
               withCredentials: true,
             })
             .then((res) => {

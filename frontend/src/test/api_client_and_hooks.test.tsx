@@ -1,6 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import {
+  API_BASE_URL,
   extractApiErrorMessage,
   extractRateLimitInfo,
   getAccessToken,
@@ -10,6 +11,10 @@ import { useRateLimitCooldown } from "../hooks/useRateLimitCooldown";
 import { makeAxiosError } from "./mocks/fixtures";
 
 describe("API Client Helpers & Rate-Limit Hook (M2 & M9.3)", () => {
+  it("defaults API_BASE_URL cleanly to /api/v1 when VITE_API_BASE_URL is unset", () => {
+    expect(API_BASE_URL).toBe("/api/v1");
+  });
+
   it("manages in-memory access tokens without localStorage persistence", () => {
     expect(getAccessToken()).toBeNull();
     setAccessToken("jwt-token-xyz");

@@ -39,6 +39,30 @@ def test_cors_origins_comma_separated_and_json() -> None:
     cfg_json = Settings(cors_origins='["http://localhost:5173"]')
     assert cfg_json.cors_origins_list == ["http://localhost:5173"]
 
+    cfg_trailing = Settings(cors_origins="https://ipr-guide-web.onrender.com/")
+    assert cfg_trailing.cors_origins_list == ["https://ipr-guide-web.onrender.com"]
+
+
+def test_environment_and_frontend_url_aliases(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.setenv("FRONTEND_URL", "https://ipr-guide-web.onrender.com")
+    cfg = Settings(
+        _env_file=None,
+        secret_key="x" * 40,
+        debug=False,
+    )
+    assert cfg.app_env == "production"
+    assert cfg.frontend_base_url == "https://ipr-guide-web.onrender.com"
+
+
+def test_rejects_samesite_none_without_secure_cookie() -> None:
+    with pytest.raises(ValidationError, match="REFRESH_COOKIE_SECURE"):
+        Settings(
+            _env_file=None,
+            refresh_cookie_samesite="none",
+            refresh_cookie_secure=False,
+        )
+
 
 def test_rejects_default_secret_in_production() -> None:
     with pytest.raises(ValidationError, match="SECRET_KEY"):
