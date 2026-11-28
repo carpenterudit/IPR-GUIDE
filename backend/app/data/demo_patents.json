@@ -1,0 +1,90 @@
+[
+  {
+    "external_id": "DEMO-PAT-001",
+    "publication_number": "DEMO-US11422104B2",
+    "title": "Dual-Frequency Capacitive Soil Moisture Probe with Low-Power LoRaWAN Telemetry",
+    "abstract": "A soil dielectric sensing apparatus using dual excitation frequencies to compensate for soil salinity, coupled to a low-power microcontroller that schedules periodic LoRaWAN radio transmissions powered by a photovoltaic energy harvester.",
+    "authors_or_assignees": ["AgriSense Labs (Demo Assignee)"],
+    "publication_date": "2022-08-23",
+    "source_url": "https://patents.google.com/patent/US11422104B2",
+    "doi": null,
+    "keywords": ["soil moisture", "capacitive probe", "lorawan", "solar", "agritech"]
+  },
+  {
+    "external_id": "DEMO-PAT-002",
+    "publication_number": "DEMO-EP3891042A1",
+    "title": "Active Acoustic Noise Cancellation Array for Multi-Rotor Unmanned Aerial Vehicles",
+    "abstract": "A rotorcraft noise attenuation system comprising a circumferential microphone array mounted beneath propeller shrouds and piezoelectric stator actuators driven in counter-phase by an adaptive FPGA controller.",
+    "authors_or_assignees": ["AeroQuiet Systems GmbH (Demo Assignee)"],
+    "publication_date": "2021-10-13",
+    "source_url": "https://patents.google.com/patent/EP3891042A1",
+    "doi": null,
+    "keywords": ["drone", "uav", "acoustic", "noise cancellation", "piezoelectric", "fpga"]
+  },
+  {
+    "external_id": "DEMO-PAT-003",
+    "publication_number": "DEMO-US11608911B1",
+    "title": "Biodegradable Polymer Packaging Film Incorporating Colorimetric pH Freshness Indicator",
+    "abstract": "A compostable cellulose-starch composite film embedded with anthocyanin-stabilized pH-responsive microcapsules that visibly shift color upon volatile amine release during food spoilage.",
+    "authors_or_assignees": ["GreenPack BioMaterials Inc. (Demo Assignee)"],
+    "publication_date": "2023-03-21",
+    "source_url": "https://patents.google.com/patent/US11608911B1",
+    "doi": null,
+    "keywords": ["biodegradable", "packaging", "ph indicator", "freshness", "polymer film"]
+  },
+  {
+    "external_id": "DEMO-PAT-004",
+    "publication_number": "DEMO-WO2022184910A1",
+    "title": "Graphene Oxide Coated Porous Ceramic Evaporator for Solar Thermal Desalination",
+    "abstract": "An interfacial solar steam generation unit comprising a hydrophilic porous ceramic substrate coated with reduced graphene oxide nanosheets and thermal insulation foam to minimize conductive heat loss in seawater desalination.",
+    "authors_or_assignees": ["AquaClean Research Foundation (Demo Assignee)"],
+    "publication_date": "2022-09-09",
+    "source_url": "https://patents.google.com/patent/WO2022184910A1",
+    "doi": null,
+    "keywords": ["solar", "desalination", "graphene oxide", "ceramic", "evaporator", "water"]
+  },
+  {
+    "external_id": "DEMO-PAT-005",
+    "publication_number": "DEMO-US11294890B2",
+    "title": "Automated Optical Glucose Biosensor Strip with Enzymatic Microfluidic Channel",
+    "abstract": "A point-of-care microfluidic test strip featuring immobilized glucose oxidase chambers and colorimetric LED-photodiode readout for rapid capillary blood glucose quantification.",
+    "authors_or_assignees": ["BioDiagnostics Core Corp. (Demo Assignee)"],
+    "publication_date": "2022-04-05",
+    "source_url": "https://patents.google.com/patent/US11294890B2",
+    "doi": null,
+    "keywords": ["biosensor", "glucose", "microfluidic", "enzymatic", "healthcare"]
+  },
+  {
+    "external_id": "DEMO-PAT-006",
+    "publication_number": "DEMO-US11509144B2",
+    "title": "Phase-Change Thermal Management Jacket for Lithium-Ion Battery Packs",
+    "abstract": "A passive-active hybrid battery cooling enclosure utilizing paraffin-graphite phase-change composite sleeves paired with variable-speed micro-blower channels to prevent thermal runaway in electric vehicles.",
+    "authors_or_assignees": ["VoltGuard Energy Corp. (Demo Assignee)"],
+    "publication_date": "2022-11-22",
+    "source_url": "https://patents.google.com/patent/US11509144B2",
+    "doi": null,
+    "keywords": ["battery", "phase change", "thermal management", "cooling", "lithium-ion"]
+  },
+  {
+    "external_id": "DEMO-PAT-007",
+    "publication_number": "DEMO-IN202141039812A",
+    "title": "Active Harmonic Filtering Microgrid Inverter with Adaptive MPPT Control",
+    "abstract": "A rural solar microgrid power inverter implementing real-time total harmonic distortion suppression via sliding-mode current control and perturb-and-observe maximum power point tracking.",
+    "authors_or_assignees": ["RuralGrid Innovations Pvt. Ltd. (Demo Assignee)"],
+    "publication_date": "2023-02-10",
+    "source_url": "https://patents.google.com/patent/IN202141039812A",
+    "doi": null,
+    "keywords": ["inverter", "microgrid", "harmonic", "mppt", "solar"]
+  },
+  {
+    "external_id": "DEMO-PAT-008",
+    "publication_number": "DEMO-US11741521B2",
+    "title": "Semantic Prior Art Retrieval System Using Technical Feature Embeddings",
+    "abstract": "A computer-implemented document analysis system that extracts atomic technical features from invention disclosures, expands domain terminology synonyms, and ranks scholarly and patent literature via hybrid vector and lexical matching.",
+    "authors_or_assignees": ["LexTech Research Inc. (Demo Assignee)"],
+    "publication_date": "2023-08-29",
+    "source_url": "https://patents.google.com/patent/US11741521B2",
+    "doi": null,
+    "keywords": ["prior art", "semantic search", "technical features", "nlp", "patent"]
+  }
+]

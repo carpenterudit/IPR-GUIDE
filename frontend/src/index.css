@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #f8f6ff;
+    color: #171526;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .ipr-glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 12px 36px -12px rgba(39, 38, 77, 0.12);
+  }
+
+  .ipr-glass-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(119, 117, 232, 0.16);
+    box-shadow: 0 10px 30px -12px rgba(39, 38, 77, 0.1);
+  }
+
+  /* Strict clean white document surface for disclosures, previews & report sheets */
+  .ipr-document-sheet {
+    background-color: #ffffff;
+    color: #171526;
+    border: 1px solid rgba(39, 38, 77, 0.12);
+    box-shadow: 0 12px 30px -14px rgba(23, 21, 38, 0.12);
+  }
+
+  .ipr-btn-gradient {
+    background-image: linear-gradient(135deg, #7775e8 0%, #6555d9 52%, #478bfa 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 24px -8px rgba(119, 117, 232, 0.6);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  }
+
+  .ipr-btn-gradient:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px -8px rgba(71, 139, 250, 0.55);
+    filter: brightness(1.04);
+  }
+
+  .ipr-input {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(119, 117, 232, 0.25);
+    color: #171526;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .ipr-input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #7775e8;
+    box-shadow: 0 0 0 3px rgba(119, 117, 232, 0.16);
+  }
+}

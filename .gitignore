@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage/
+
+# Environment & Secrets (keep safe *.example templates only)
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.env.local
+backend/.env
+backend/.env.*
+!backend/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.pem
+*.key
+
+# Local runtime storage & uploads/reports
+storage/
+backend/storage/
+
+# Database dumps & local database files
+*.dump
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+
+# Logs & temporary files
+*.log
+logs/
+*.tmp
+*.temp
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+dist/
+build/
+frontend/dist/
+frontend/build/
+frontend/coverage/
+frontend/.vite/
+frontend/tsconfig.tsbuildinfo
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

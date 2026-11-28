@@ -1,0 +1,110 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: ipr_guide_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ipr_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ipr_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-ipr_guide}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ipr_user} -d ${POSTGRES_DB:-ipr_guide}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - ipr_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: ipr_guide_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - ipr_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ipr_guide_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DEBUG: ${DEBUG:-false}
+      SECRET_KEY: ${SECRET_KEY:-replace-this-with-a-random-32-plus-char-production-secret}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:3000}
+      REFRESH_COOKIE_SECURE: ${REFRESH_COOKIE_SECURE:-false}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ipr_user}:${POSTGRES_PASSWORD:-ipr_pass}@postgres:5432/${POSTGRES_DB:-ipr_guide}
+      REDIS_URL: redis://redis:6379/0
+      RATE_LIMIT_BACKEND: ${RATE_LIMIT_BACKEND:-redis}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ENABLE_OPENALEX: ${ENABLE_OPENALEX:-true}
+      ENABLE_CROSSREF: ${ENABLE_CROSSREF:-true}
+      ENABLE_ARXIV: ${ENABLE_ARXIV:-true}
+      ENABLE_DEMO_PATENT_CORPUS: ${ENABLE_DEMO_PATENT_CORPUS:-true}
+      ENABLE_PATENTSVIEW: ${ENABLE_PATENTSVIEW:-false}
+      PATENTSVIEW_API_KEY: ${PATENTSVIEW_API_KEY:-}
+      POLITE_EMAIL: ${POLITE_EMAIL:-research@iprguide.local}
+      SMTP_ENABLED: ${SMTP_ENABLED:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-no-reply@iprguide.local}
+      SMTP_USE_TLS: ${SMTP_USE_TLS:-true}
+      SMTP_USE_SSL: ${SMTP_USE_SSL:-false}
+      UPLOAD_DIR: /app/storage/uploads
+      REPORT_DIR: /app/storage/reports
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - backend_storage:/app/storage
+    networks:
+      - ipr_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ipr_guide_frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    networks:
+      - ipr_network
+
+volumes:
+  postgres_data:
+  redis_data:
+  backend_storage:
+
+networks:
+  ipr_network:
+    driver: bridge
