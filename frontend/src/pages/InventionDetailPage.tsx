@@ -129,19 +129,19 @@ export function InventionDetailPage() {
       )}
 
       <section className="ipr-document-sheet rounded-2xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E5E5E5] pb-5">
           <div>
-            <span className="inline-block rounded-full border border-[#333333] bg-[#191919] px-2.5 py-0.5 text-xs font-semibold capitalize text-[#C9A66B]">
+            <span className="inline-block rounded-full border border-[#E5E5E5] bg-[#F5F5F5] px-2.5 py-0.5 text-xs font-semibold capitalize text-[#171717]">
               {data.status}
             </span>
-            <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F5F5F5]">{data.title}</h1>
+            <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#111111]">{data.title}</h1>
             {data.technical_field && (
-              <p className="mt-1 text-sm text-[#A3A3A3]">
-                Technical Field: <strong className="font-medium text-[#F5F5F5]">{data.technical_field}</strong>
+              <p className="mt-1 text-sm text-[#404040]">
+                Technical Field: <strong className="font-semibold text-[#111111]">{data.technical_field}</strong>
               </p>
             )}
           </div>
-          <div className="text-right text-xs text-[#737373]">
+          <div className="text-right text-xs text-[#525252]">
             <div>Created: {new Date(data.created_at).toLocaleString()}</div>
             <div>Updated: {new Date(data.updated_at).toLocaleString()}</div>
           </div>
@@ -150,10 +150,10 @@ export function InventionDetailPage() {
         <div className="mt-6 grid gap-5">
           {data.problem_statement && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
                 Problem Statement
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#262626]">
                 {data.problem_statement}
               </p>
             </div>
@@ -161,10 +161,10 @@ export function InventionDetailPage() {
 
           {data.proposed_solution && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
                 Proposed Solution
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#262626]">
                 {data.proposed_solution}
               </p>
             </div>
@@ -172,10 +172,10 @@ export function InventionDetailPage() {
 
           {data.description && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
                 Detailed Description
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#262626]">
                 {data.description}
               </p>
             </div>
@@ -183,10 +183,10 @@ export function InventionDetailPage() {
 
           {data.key_features && data.key_features.length > 0 && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
                 Key Features
               </h2>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-[#D4D4D4]">
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-[#262626]">
                 {data.key_features.map((feat, idx) => (
                   <li key={idx}>{feat}</li>
                 ))}
@@ -196,19 +196,19 @@ export function InventionDetailPage() {
 
           {data.advantages && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
                 Technical Advantages
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">{data.advantages}</p>
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#262626]">{data.advantages}</p>
             </div>
           )}
 
           {data.existing_technology && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
                 Existing Technology / Background
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#262626]">
                 {data.existing_technology}
               </p>
             </div>
@@ -216,14 +216,14 @@ export function InventionDetailPage() {
 
           {data.keywords && data.keywords.length > 0 && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#525252]">
                 Keywords
               </h2>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {data.keywords.map((kw, idx) => (
                   <span
                     key={idx}
-                    className="rounded-lg border border-[#292929] bg-[#191919] px-2.5 py-1 text-xs font-medium text-[#D4D4D4]"
+                    className="rounded-lg border border-[#E5E5E5] bg-[#F5F5F5] px-2.5 py-1 text-xs font-medium text-[#171717]"
                   >
                     {kw}
                   </span>

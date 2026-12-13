@@ -35,24 +35,24 @@ function PreviewSectionCard({ section }: { section: ReportPreviewSection }) {
   return (
     <section
       id={`preview-sec-${section.key}`}
-      className="rounded-2xl border border-[#292929] bg-[#111111] p-5"
+      className="rounded-xl border border-[#E5E5E5] bg-white p-6 text-[#171717]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#242424] pb-2.5">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5E5] pb-3">
+        <div className="flex items-center gap-2.5">
           {section.code && (
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[#333333] bg-[#191919] text-xs font-bold text-[#C9A66B]">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#E5E5E5] bg-[#F5F5F5] font-mono text-xs font-semibold text-[#111111]">
               {section.code}
             </span>
           )}
-          <h3 className="text-base font-semibold text-[#F5F5F5]">{section.title}</h3>
+          <h3 className="text-base font-semibold text-[#111111]">{section.title}</h3>
         </div>
         {section.available ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">
             <CheckCircle2 className="h-3 w-3" />
             Included
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-200">
+          <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
             <AlertCircle className="h-3 w-3" />
             Not Available
           </span>
@@ -60,23 +60,23 @@ function PreviewSectionCard({ section }: { section: ReportPreviewSection }) {
       </div>
 
       {!section.available ? (
-        <div className="mt-3 rounded-xl border border-dashed border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200">
+        <div className="mt-3 rounded-lg border border-dashed border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900">
           {section.empty_reason ?? "This section was not available when the report was generated."}
         </div>
       ) : (
-        <div className="mt-3 space-y-3">
+        <div className="mt-4 space-y-3.5">
           {section.summary && (
-            <p className="text-sm font-medium text-[#F5F5F5]">{section.summary}</p>
+            <p className="text-sm font-medium text-[#111111]">{section.summary}</p>
           )}
 
           {section.key_values.length > 0 && (
-            <dl className="grid gap-2.5 rounded-xl border border-[#242424] bg-[#0D0D0D] p-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            <dl className="grid gap-3 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] p-4 sm:grid-cols-2 lg:grid-cols-3">
               {section.key_values.map((kv, idx) => (
                 <div key={`${kv.label}-${idx}`}>
-                  <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#737373]">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wide text-[#525252]">
                     {kv.label}
                   </dt>
-                  <dd className="mt-0.5 break-words text-xs font-medium text-[#F5F5F5]">
+                  <dd className="mt-0.5 break-words text-xs font-medium text-[#111111]">
                     {kv.value}
                   </dd>
                 </div>
@@ -85,9 +85,9 @@ function PreviewSectionCard({ section }: { section: ReportPreviewSection }) {
           )}
 
           {section.paragraphs.length > 0 && (
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {section.paragraphs.map((p, idx) => (
-                <p key={idx} className="whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">
+                <p key={idx} className="whitespace-pre-wrap text-sm leading-relaxed text-[#262626]">
                   {p}
                 </p>
               ))}
@@ -95,7 +95,7 @@ function PreviewSectionCard({ section }: { section: ReportPreviewSection }) {
           )}
 
           {section.bullets.length > 0 && (
-            <ul className="list-disc space-y-1 pl-5 text-sm text-[#D4D4D4]">
+            <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#262626]">
               {section.bullets.map((b, idx) => (
                 <li key={idx}>{b}</li>
               ))}
@@ -103,28 +103,28 @@ function PreviewSectionCard({ section }: { section: ReportPreviewSection }) {
           )}
 
           {section.table && section.table.columns.length > 0 && (
-            <div className="overflow-x-auto rounded-xl border border-[#242424]">
-              <table className="min-w-full divide-y divide-[#242424] text-left text-xs">
-                <thead className="bg-[#0D0D0D] text-[#A3A3A3]">
+            <div className="overflow-x-auto rounded-lg border border-[#E5E5E5]">
+              <table className="min-w-full divide-y divide-[#E5E5E5] bg-white text-left text-xs text-[#171717]">
+                <thead className="bg-[#F5F5F5] text-[#404040]">
                   <tr>
                     {section.table.columns.map((col, idx) => (
-                      <th key={idx} className="px-3 py-2 font-semibold">
+                      <th key={idx} className="px-3 py-2.5 font-semibold">
                         {col}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1F1F1F] bg-[#111111] text-[#D4D4D4]">
+                <tbody className="divide-y divide-[#E5E5E5] bg-white text-[#262626]">
                   {section.table.rows.map((row, rIdx) => (
-                    <tr key={rIdx} className="hover:bg-[#171717]">
+                    <tr key={rIdx} className="hover:bg-[#FAFAFA]">
                       {row.map((cell, cIdx) => (
-                        <td key={cIdx} className="max-w-xs break-words px-3 py-2 align-top">
+                        <td key={cIdx} className="max-w-xs break-words px-3 py-2.5 align-top">
                           {isSafeHttpUrl(cell) ? (
                             <a
                               href={cell}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[#C9A66B] hover:underline"
+                              className="inline-flex items-center gap-1 font-medium text-[#111111] underline decoration-[#BBA47A] hover:text-black"
                             >
                               Link
                               <ExternalLink className="h-3 w-3 shrink-0" />
@@ -186,9 +186,9 @@ export function ReportPreviewModal({ reportId, onClose }: ReportPreviewModalProp
       role="dialog"
       aria-modal="true"
       aria-label="Report Preview"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
+      className="ipr-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
     >
-      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#292929] bg-[#0B0B0B] shadow-2xl">
+      <div className="ipr-modal-panel flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#292929] bg-[#0B0B0B] shadow-2xl">
         {/* Top bar */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#242424] bg-[#111111] px-5 py-4">
           <div className="min-w-0 flex-1">
@@ -322,7 +322,7 @@ export function ReportPreviewModal({ reportId, onClose }: ReportPreviewModalProp
                   <strong>Download PDF</strong> above to view the file.
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="report-paper space-y-5 rounded-2xl p-4 sm:p-8">
                   {sections.map((sec) => (
                     <PreviewSectionCard key={sec.key} section={sec} />
                   ))}

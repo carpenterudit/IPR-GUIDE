@@ -214,7 +214,7 @@ export function DocumentUploadSection({
                 )}
 
                 {isExpanded && doc.extracted_text && (
-                  <pre className="mt-3 max-h-64 overflow-y-auto whitespace-pre-wrap rounded-xl border border-[#242424] bg-[#080808] p-3 text-xs text-[#D4D4D4]">
+                  <pre className="document-preview mt-3 max-h-72 overflow-y-auto whitespace-pre-wrap rounded-xl border border-[#E5E5E5] bg-white p-4 font-mono text-xs leading-relaxed text-[#171717]">
                     {doc.extracted_text}
                   </pre>
                 )}

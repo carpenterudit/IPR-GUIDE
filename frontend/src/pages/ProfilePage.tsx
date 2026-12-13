@@ -10,13 +10,13 @@ import {
   Pencil,
   Save,
   ShieldCheck,
-  User as UserIcon,
   X,
 } from "lucide-react";
 import { changePassword, getMyProfile, updateMyProfile } from "../api/authApi";
 import { extractApiErrorMessage } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { UserCategory } from "../types/api";
+import { getUserInitials } from "../utils/userDisplay";
 
 function validateNewPasswordPolicy(pw: string): string | null {
   if (pw.length < 8) return "Password must be at least 8 characters long.";
@@ -192,11 +192,18 @@ export function ProfilePage() {
       </div>
 
       {/* Profile Details & Edit Card */}
-      <section className="rounded-2xl border border-[#292929] bg-[#111111] p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#242424] pb-4">
-          <div className="flex items-center gap-2.5">
-            <UserIcon className="h-5 w-5 text-[#C9A66B]" />
-            <h2 className="text-lg font-semibold text-[#F5F5F5]">Profile Details</h2>
+      <section className="rounded-2xl border border-[#242424] bg-[#121212] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#202020] pb-4">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#2D2D2D] bg-[#191919] text-sm font-semibold text-[#F5F5F5]">
+              {getUserInitials(profile)}
+            </span>
+            <div>
+              <h2 className="text-lg font-semibold text-[#F5F5F5]">Profile Details</h2>
+              <p className="text-xs capitalize text-[#858585]">
+                {profile.user_category} research account
+              </p>
+            </div>
           </div>
 
           {!isEditing && (

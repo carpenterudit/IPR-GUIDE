@@ -43,7 +43,8 @@ export function isTerminalPipelineStatus(status?: string | null): boolean {
   return Boolean(status && TERMINAL_PIPELINE_STATUSES.has(status));
 }
 
-export function formatPipelineStageLabel(stage: string): string {
+export function formatPipelineStageLabel(stage?: string | null): string {
+  if (!stage) return "Queued";
   const found = PIPELINE_STAGE_DEFINITIONS.find((item) => item.key === stage);
   if (found) return found.label;
   if (stage === "queued") return "Queued";

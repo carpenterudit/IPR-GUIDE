@@ -5,7 +5,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { createInvention } from "../api/inventionApi";
 import { extractApiErrorMessage } from "../api/client";
 import { InventionForm } from "../components/InventionForm";
-import { PatentBlueprintPanelSvg } from "../components/MonochromeIllustrations";
 import type { InventionPayload } from "../types/api";
 
 export function CreateInventionPage() {
@@ -63,14 +62,20 @@ export function CreateInventionPage() {
         </div>
 
         <aside className="space-y-4 lg:col-span-4">
-          <div className="rounded-2xl border border-[#292929] bg-[#111111] p-5">
-            <div className="overflow-hidden rounded-xl border border-[#242424] bg-[#0B0B0B] p-3">
-              <PatentBlueprintPanelSvg className="h-32 w-full" />
+          <div className="group overflow-hidden rounded-2xl border border-[#292929] bg-[#121212] transition-colors duration-200 hover:border-[#3A3A3A]">
+            <div className="relative h-44 w-full overflow-hidden border-b border-[#202020] bg-[#0B0B0B]">
+              <img
+                src="/images/ipr/invention-drafting-desk.webp"
+                alt="Technical sketch pad and drafting pencil on dark studio desk"
+                loading="lazy"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
             </div>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#A3A3A3]">
-              <Compass className="h-3.5 w-3.5 text-[#C9A66B]" />
-              Drafting Guidance
-            </div>
+            <div className="p-5">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#A3A3A3]">
+                <Compass className="h-3.5 w-3.5 text-[#BBA47A]" />
+                Drafting Guidance
+              </div>
             <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-[#A3A3A3]">
               <li className="flex items-start gap-2">
                 <FileCheck2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#737373]" />
@@ -91,6 +96,7 @@ export function CreateInventionPage() {
                 </span>
               </li>
             </ul>
+            </div>
           </div>
         </aside>
       </div>

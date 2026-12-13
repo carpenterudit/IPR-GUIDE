@@ -16,7 +16,6 @@ import {
   removeBookmark,
   updateLearningProgress,
 } from "../api/learningApi";
-import { LearnCategoryVisual } from "../components/MonochromeIllustrations";
 
 export function LearnTopicDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -74,7 +73,10 @@ export function LearnTopicDetailPage() {
   if (detailQuery.isError || !detailQuery.data) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
-        <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200">
+        <div
+          role="alert"
+          className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200"
+        >
           {extractApiErrorMessage(detailQuery.error, "Learning topic not found.")}
         </div>
       </div>
@@ -84,7 +86,7 @@ export function LearnTopicDetailPage() {
   const topic = detailQuery.data;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6 lg:px-10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/learn"
@@ -101,11 +103,14 @@ export function LearnTopicDetailPage() {
             onClick={() => bookmarkMutation.mutate()}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
               topic.is_bookmarked
-                ? "border-[#C9A66B]/40 bg-[#C9A66B]/10 text-[#F5C27A]"
+                ? "border-[#BBA47A]/40 bg-[#BBA47A]/10 text-[#D2C5AE]"
                 : "border-[#292929] bg-[#171717] text-[#D4D4D4] hover:bg-[#202020]"
             }`}
           >
-            <Bookmark className="h-3.5 w-3.5" fill={topic.is_bookmarked ? "currentColor" : "none"} />
+            <Bookmark
+              className="h-3.5 w-3.5"
+              fill={topic.is_bookmarked ? "currentColor" : "none"}
+            />
             {topic.is_bookmarked ? "Bookmarked" : "Bookmark"}
           </button>
 
@@ -114,13 +119,13 @@ export function LearnTopicDetailPage() {
               type="button"
               disabled={progressMutation.isPending}
               onClick={() => progressMutation.mutate({ status: "completed", percent: 100 })}
-              className="ipr-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold"
+              className="ipr-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold"
             >
               <CheckCircle2 className="h-3.5 w-3.5" />
               Mark Completed
             </button>
           ) : (
-            <span className="inline-flex items-center gap-1 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300">
               <CheckCircle2 className="h-3.5 w-3.5" />
               Completed
             </span>
@@ -128,34 +133,36 @@ export function LearnTopicDetailPage() {
         </div>
       </div>
 
-      <article className="space-y-6 rounded-2xl border border-[#292929] bg-[#111111] p-6 sm:p-8">
-        <div>
+      {/* Crisp White Editorial Document Reading Sheet */}
+      <article className="document-preview space-y-6 rounded-2xl p-6 sm:p-10">
+        <div className="border-b border-[#E5E5E5] pb-5">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <LearnCategoryVisual category={topic.category} className="h-8 w-8" />
-            <span className="rounded-full border border-[#333333] bg-[#191919] px-2.5 py-0.5 font-medium capitalize text-[#C9A66B]">
+            <span className="rounded-full border border-[#E5E5E5] bg-[#F5F5F5] px-2.5 py-0.5 font-semibold capitalize text-[#171717]">
               {topic.level}
             </span>
-            <span className="rounded-md border border-[#292929] bg-[#191919] px-2.5 py-0.5 text-[#D4D4D4]">
+            <span className="rounded-md border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-0.5 text-[#404040]">
               {topic.category}
             </span>
-            <span className="text-[#737373]">{topic.estimated_read_minutes} min read</span>
+            <span className="text-[#525252]">{topic.estimated_read_minutes} min read</span>
           </div>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#F5F5F5]">{topic.title}</h1>
-          <p className="mt-2 text-sm text-[#A3A3A3]">{topic.summary}</p>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
+            {topic.title}
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#404040]">{topic.summary}</p>
         </div>
 
-        <div className="flex items-start gap-2 rounded-xl border border-[#292929] bg-[#161616] px-3.5 py-2.5 text-xs text-[#A3A3A3]">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A66B]" />
+        <div className="flex items-start gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-3 text-xs text-[#404040]">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#8F774B]" />
           <span>{topic.educational_disclaimer}</span>
         </div>
 
-        <div className="space-y-5">
+        <div className="space-y-6">
           {topic.content_sections.map((sec, idx) => (
             <section key={idx} className="space-y-2">
-              <h2 className="text-lg font-semibold text-[#F5F5F5]">{sec.heading}</h2>
-              <p className="text-sm leading-relaxed text-[#D4D4D4]">{sec.body}</p>
+              <h2 className="text-lg font-semibold text-[#111111]">{sec.heading}</h2>
+              <p className="text-sm leading-relaxed text-[#262626]">{sec.body}</p>
               {sec.key_points.length > 0 && (
-                <ul className="list-disc space-y-1 pl-5 text-sm text-[#D4D4D4]">
+                <ul className="list-disc space-y-1.5 pl-5 text-sm text-[#262626]">
                   {sec.key_points.map((pt, pIdx) => (
                     <li key={pIdx}>{pt}</li>
                   ))}
@@ -166,19 +173,19 @@ export function LearnTopicDetailPage() {
         </div>
 
         {/* Authoritative Citations */}
-        <div className="border-t border-[#242424] pt-5">
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
+        <div className="border-t border-[#E5E5E5] pt-6">
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-[#525252]">
             Authoritative References &amp; Guidance
           </h3>
-          <div className="mt-2.5 space-y-2">
+          <div className="mt-3 space-y-2.5">
             {topic.authoritative_sources.map((src, idx) => (
               <div
                 key={idx}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#242424] bg-[#0D0D0D] p-3 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3.5 text-xs"
               >
                 <div>
-                  <div className="font-semibold text-[#F5F5F5]">{src.source_title}</div>
-                  <div className="mt-0.5 text-[#737373]">
+                  <div className="font-semibold text-[#111111]">{src.source_title}</div>
+                  <div className="mt-0.5 text-[#525252]">
                     {src.verification_status === "official_guidance"
                       ? "Official Authority Reference"
                       : "Introductory Educational Guidance (Verify latest official rules)"}
@@ -189,7 +196,7 @@ export function LearnTopicDetailPage() {
                   href={src.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#F5F5F5] hover:text-[#C9A66B]"
+                  className="inline-flex items-center gap-1 font-semibold text-[#111111] underline decoration-[#BBA47A] hover:text-black"
                 >
                   Official Link <ExternalLink className="h-3.5 w-3.5" />
                 </a>
@@ -200,20 +207,20 @@ export function LearnTopicDetailPage() {
 
         {/* Related Topics */}
         {topic.related_topics.length > 0 && (
-          <div className="border-t border-[#242424] pt-5">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
+          <div className="border-t border-[#E5E5E5] pt-6">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-[#525252]">
               Related Topics
             </h3>
-            <div className="mt-2.5 grid gap-3 sm:grid-cols-3">
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
               {topic.related_topics.map((rel) => (
                 <Link
                   key={rel.topic_id}
                   to={`/learn/${rel.slug}`}
-                  className="rounded-xl border border-[#242424] bg-[#0D0D0D] p-3 text-xs transition hover:border-[#3A3A3A]"
+                  className="rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] p-3 text-xs transition hover:border-[#BDBDBD] hover:bg-[#F5F5F5]"
                 >
-                  <div className="font-semibold text-[#F5F5F5]">{rel.title}</div>
-                  <div className="mt-1 capitalize text-[#737373]">
-                    {rel.level} · {rel.estimated_read_minutes} min
+                  <div className="font-semibold text-[#111111]">{rel.title}</div>
+                  <div className="mt-1 capitalize text-[#525252]">
+                    {rel.level} &middot; {rel.estimated_read_minutes} min
                   </div>
                 </Link>
               ))}

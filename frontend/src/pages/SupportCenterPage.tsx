@@ -106,16 +106,35 @@ export function SupportCenterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#F5F5F5]">
-          <LifeBuoy className="h-6 w-6 text-[#C9A66B]" />
-          Support Center
-        </h1>
-        <p className="mt-1 text-sm text-[#A3A3A3]">
-          Submit technical or account questions, attach supporting files (.pdf/.docx/.txt), and track
-          administrator responses.
-        </p>
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-10">
+      <div className="group overflow-hidden rounded-[14px] border border-[#242424] bg-[#121212] transition-colors duration-200 hover:border-[#3A3A3A]">
+        <div className="grid items-center md:grid-cols-12">
+          <div className="p-6 sm:p-7 md:col-span-7">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#858585]">
+              Workspace assistance
+            </p>
+            <h1 className="mt-1.5 flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
+              <LifeBuoy className="h-6 w-6 text-[#BBA47A]" />
+              Support Center
+            </h1>
+            <p className="mt-1.5 text-sm text-[#A3A3A3]">
+              Submit technical or account questions, attach supporting files (.pdf/.docx/.txt), and
+              track administrator responses.
+            </p>
+          </div>
+          <div className="relative hidden h-40 overflow-hidden md:col-span-5 md:block">
+            <img
+              src="/images/ipr/support-research-workspace.webp"
+              alt="Calm dark research desk with closed notebook and warm studio lamp"
+              loading="lazy"
+              className="h-full w-full object-cover object-right transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
+            <div
+              className="ipr-hero-scrim pointer-events-none absolute inset-0"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
       </div>
 
       {actionError && (

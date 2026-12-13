@@ -4,33 +4,66 @@
 
 :root {
   color-scheme: dark;
-  --ipr-bg: #080808;
-  --ipr-sidebar: #0c0c0c;
-  --ipr-surface: #111111;
-  --ipr-elevated: #171717;
+  --background: #090909;
+  --sidebar-background: #0d0d0d;
+  --header-background: #0a0a0a;
+
+  --surface: #121212;
+  --surface-elevated: #171717;
+  --surface-hover: #1d1d1d;
+  --surface-active: #202020;
+
+  --border: #292929;
+  --border-subtle: #202020;
+  --border-hover: #404040;
+
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #858585;
+
+  --primary-button: #f5f5f5;
+  --primary-button-text: #111111;
+
+  --accent-warm: #bba47a;
+  --accent-subtle: #d2c5ae;
+
+  --document-background: #ffffff;
+  --document-text: #171717;
+  --document-border: #e5e5e5;
+
+  /* Compatibility aliases */
+  --ipr-bg: var(--background);
+  --ipr-sidebar: var(--sidebar-background);
+  --ipr-surface: var(--surface);
+  --ipr-elevated: var(--surface-elevated);
   --ipr-input: #191919;
-  --ipr-hover: #202020;
-  --ipr-border: #292929;
-  --ipr-border-strong: #333333;
-  --ipr-text: #f5f5f5;
-  --ipr-text-secondary: #a3a3a3;
-  --ipr-text-muted: #737373;
-  --ipr-cta-bg: #f5f5f5;
-  --ipr-cta-text: #080808;
-  --ipr-ambient-amber: #c9a66b;
+  --ipr-hover: var(--surface-active);
+  --ipr-border: var(--border);
+  --ipr-border-strong: var(--border-hover);
+  --ipr-text: var(--text-primary);
+  --ipr-text-secondary: var(--text-secondary);
+  --ipr-text-muted: var(--text-muted);
+  --ipr-cta-bg: var(--primary-button);
+  --ipr-cta-text: var(--primary-button-text);
+  --ipr-ambient-amber: var(--accent-warm);
 }
 
 @layer base {
   html,
   body {
-    background-color: var(--ipr-bg);
-    color: var(--ipr-text);
+    background-color: var(--background);
+    color: var(--text-primary);
     overflow-x: hidden;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: #bba47a;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #292929 #080808;
+    scrollbar-color: #292929 #090909;
   }
 
   *::-webkit-scrollbar {
@@ -39,13 +72,13 @@
   }
 
   *::-webkit-scrollbar-track {
-    background: #080808;
+    background: #090909;
   }
 
   *::-webkit-scrollbar-thumb {
     background-color: #292929;
     border-radius: 9999px;
-    border: 2px solid #080808;
+    border: 2px solid #090909;
   }
 
   *::-webkit-scrollbar-thumb:hover {
@@ -55,18 +88,18 @@
 
 @layer components {
   .ipr-glass {
-    background: rgba(17, 17, 17, 0.82);
+    background: rgba(18, 18, 18, 0.86);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid #292929;
+    border: 1px solid var(--border);
     box-shadow:
       0 18px 44px -18px rgba(0, 0, 0, 0.85),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
   }
 
   .ipr-glass-card {
-    background: #111111;
-    border: 1px solid #292929;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
     box-shadow:
       0 14px 36px -18px rgba(0, 0, 0, 0.8),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
@@ -74,77 +107,233 @@
   }
 
   .ipr-glass-card:hover {
-    border-color: #333333;
+    border-color: var(--border);
   }
 
-  /* Dark graphite research surface for disclosures, previews & report sheets */
+  /* Directional photographic blend preserving bright right-side paper details */
+  .ipr-hero-scrim {
+    background: linear-gradient(
+      90deg,
+      #121212 0%,
+      rgba(18, 18, 18, 0.98) 32%,
+      rgba(18, 18, 18, 0.82) 52%,
+      rgba(18, 18, 18, 0.22) 76%,
+      transparent 100%
+    );
+  }
+
+  @media (max-width: 767px) {
+    .ipr-hero-scrim {
+      background: linear-gradient(
+        180deg,
+        rgba(18, 18, 18, 0.45) 0%,
+        rgba(18, 18, 18, 0.92) 48%,
+        #121212 85%
+      );
+    }
+  }
+
+  /* Mandatory crisp light document surfaces inside the dark studio workspace */
+  .document-preview,
+  .report-paper,
+  .patent-document,
   .ipr-document-sheet {
-    background-color: #111111;
-    color: #f5f5f5;
-    border: 1px solid #292929;
-    box-shadow:
-      0 20px 50px -20px rgba(0, 0, 0, 0.88),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+    color-scheme: light;
+    background-color: var(--document-background);
+    color: var(--document-text);
+    border: 1px solid var(--document-border);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+  }
+
+  .document-preview h1,
+  .document-preview h2,
+  .document-preview h3,
+  .report-paper h1,
+  .report-paper h2,
+  .report-paper h3,
+  .ipr-document-sheet h1,
+  .ipr-document-sheet h2,
+  .ipr-document-sheet h3 {
+    color: #111111;
+  }
+
+  .document-preview table,
+  .report-paper table {
+    background-color: #ffffff;
+    color: #171717;
+    border-color: #e5e5e5;
   }
 
   .ipr-btn-primary,
   .ipr-btn-gradient {
-    background-color: #f5f5f5;
-    color: #080808;
-    border: 1px solid #f5f5f5;
-    box-shadow: 0 8px 24px -10px rgba(245, 245, 245, 0.25);
-    transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    background-color: var(--primary-button);
+    color: var(--primary-button-text);
+    border: 1px solid var(--primary-button);
+    box-shadow: 0 6px 20px -10px rgba(245, 245, 245, 0.25);
+    transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, box-shadow 160ms ease;
   }
 
   .ipr-btn-primary:hover:not(:disabled),
   .ipr-btn-gradient:hover:not(:disabled) {
     background-color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 12px 28px -10px rgba(255, 255, 255, 0.28);
+    box-shadow: 0 12px 28px -10px rgba(255, 255, 255, 0.3);
+  }
+
+  .ipr-btn-primary:active:not(:disabled),
+  .ipr-btn-gradient:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
   }
 
   .ipr-btn-secondary {
-    background-color: #171717;
-    color: #f5f5f5;
-    border: 1px solid #292929;
-    transition: background-color 160ms ease, border-color 160ms ease;
+    background-color: var(--surface-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
   }
 
   .ipr-btn-secondary:hover:not(:disabled) {
-    background-color: #202020;
-    border-color: #333333;
+    background-color: var(--surface-active);
+    border-color: var(--border-hover);
+  }
+
+  .ipr-btn-secondary:active:not(:disabled) {
+    transform: scale(0.98);
   }
 
   .ipr-input {
-    background-color: #191919;
-    border: 1px solid #292929;
-    color: #f5f5f5;
+    background-color: #171717;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
     transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
   }
 
   .ipr-input::placeholder {
-    color: #737373;
+    color: var(--text-muted);
   }
 
   .ipr-input:focus {
     outline: none;
-    background-color: #1d1d1d;
+    background-color: var(--surface-hover);
     border-color: #525252;
     box-shadow: 0 0 0 3px rgba(245, 245, 245, 0.08);
   }
 
   .ipr-editorial-serif {
-    font-family: "Instrument Serif", Georgia, serif;
+    font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
     font-style: italic;
+  }
+
+  /* Editorial cards, list rows & dialog motion utilities */
+  .ipr-card-interactive {
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .ipr-card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: rgba(187, 164, 122, 0.42);
+    background-color: #161616;
+    box-shadow:
+      0 18px 40px -22px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .ipr-row-interactive {
+    transition: background-color 170ms ease, border-color 170ms ease;
+  }
+
+  .ipr-row-interactive:hover {
+    background-color: #171717;
+  }
+
+  .ipr-modal-backdrop {
+    animation: ipr-backdrop-in 180ms ease-out forwards;
+  }
+
+  .ipr-modal-panel {
+    animation: ipr-modal-in 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .ipr-drawer-panel {
+    animation: ipr-drawer-in 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .ipr-hero-ambient {
+    background: radial-gradient(circle at 80% 40%, rgba(187, 164, 122, 0.14), transparent 58%);
+    animation: ipr-hero-glow 11s ease-in-out infinite;
+  }
+}
+
+@keyframes ipr-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ipr-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ipr-drawer-in {
+  from {
+    opacity: 0.7;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ipr-hero-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media print {
+  .document-preview,
+  .report-paper,
+  .patent-document,
+  .ipr-document-sheet {
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border-color: #d4d4d4 !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
-  .animate-float-slow,
+  .animate-fade-in-slide,
   .ipr-btn-primary,
   .ipr-btn-gradient,
-  .ipr-glass-card {
+  .ipr-btn-secondary,
+  .ipr-glass-card,
+  .ipr-card-interactive,
+  .ipr-row-interactive,
+  .ipr-modal-backdrop,
+  .ipr-modal-panel,
+  .ipr-drawer-panel,
+  .ipr-hero-ambient {
     animation: none !important;
     transition: none !important;
     transform: none !important;

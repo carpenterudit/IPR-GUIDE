@@ -42,7 +42,7 @@ describe("M9.1 Unified Analysis Pipeline & History Frontend Integration", () => 
     expect(
       await screen.findByRole("heading", { name: /Analysis Runs & History/i })
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Analyses" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /analyses/i })).toBeInTheDocument();
   });
 
   it("starts unified pipeline, recovers from temporary poll error, completes to 100%, invalidates modules, and stops polling", async () => {

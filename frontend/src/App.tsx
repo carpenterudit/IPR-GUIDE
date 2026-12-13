@@ -1,7 +1,9 @@
 import { ReactNode, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Loader2, ShieldAlert } from "lucide-react";
+import { CursorGoldenTrail } from "./components/CursorGoldenTrail";
 import { Navbar } from "./components/Navbar";
+import { TopHeader } from "./components/TopHeader";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { AnalysesPage } from "./pages/AnalysesPage";
 import { AuthPage } from "./pages/AuthPage";
@@ -16,6 +18,7 @@ import { AdminSystemLogsPage } from "./pages/AdminSystemLogsPage";
 import { LearnIprPage } from "./pages/LearnIprPage";
 import { LearnTopicDetailPage } from "./pages/LearnTopicDetailPage";
 import { MyReportsPage } from "./pages/MyReportsPage";
+import { OverviewPage } from "./pages/OverviewPage";
 import { PatentSearchPage } from "./pages/PatentSearchPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { ResetPasswordPage } from "./pages/ResetPasswordPage";
@@ -51,7 +54,7 @@ function AdminRoute({ children }: { children: ReactNode }) {
     return <Navigate to="/login" replace />;
   }
   if (user.role !== "admin") {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/inventions" replace />;
   }
   return <>{children}</>;
 }
@@ -74,7 +77,15 @@ function AppShell() {
         path="/"
         element={
           <ProtectedRoute>
-            <InventionDashboardPage />
+            <OverviewPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/overview"
+        element={
+          <ProtectedRoute>
+            <OverviewPage />
           </ProtectedRoute>
         }
       />
@@ -195,17 +206,17 @@ function AppShell() {
   );
 
   if (isAuthStudioRoute) {
-    return <main>{routesNode}</main>;
+    return (
+      <>
+        <CursorGoldenTrail />
+        <main>{routesNode}</main>
+      </>
+    );
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#080808] text-[#F5F5F5]">
-      {/* Subtle monochrome top warm studio glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(201,166,107,0.06),transparent_65%)]"
-      />
-
+    <div className="relative min-h-screen overflow-x-hidden bg-[#090909] text-[#F5F5F5]">
+      <CursorGoldenTrail />
       <Navbar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
@@ -214,25 +225,28 @@ function AppShell() {
       <div
         className={
           user
-            ? `relative z-10 min-h-screen transition-[padding] duration-200 ${
-                sidebarCollapsed ? "lg:pl-[76px]" : "lg:pl-64"
+            ? `relative flex min-h-screen flex-col transition-[padding] duration-200 ${
+                sidebarCollapsed ? "lg:pl-[72px]" : "lg:pl-[240px]"
               }`
-            : "relative z-10 min-h-screen"
+            : "relative flex min-h-screen flex-col"
         }
       >
-        <div className="px-4 pt-3.5 sm:px-6 lg:px-8">
-          <div className="mx-auto flex max-w-6xl justify-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#292929] bg-[#111111] px-4 py-1.5 text-center text-xs font-medium text-[#A3A3A3]">
-              <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#C9A66B]" />
-              <span>
-                Preliminary IP research assistant only — not legal advice or a patentability
-                determination.
-              </span>
-            </div>
-          </div>
-        </div>
+        <TopHeader />
 
-        <main className="animate-fade-in">{routesNode}</main>
+        <main key={location.pathname} className="flex-1 animate-fade-in-slide">
+          {routesNode}
+        </main>
+
+        <footer className="mt-10 border-t border-[#1C1C1C] px-4 py-4 sm:px-6 lg:px-10">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 text-[11px] text-[#737373]">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#BBA47A]" />
+              Preliminary IP research assistant only — not legal advice or a patentability
+              determination.
+            </span>
+            <span>IPR Guide Research Workspace</span>
+          </div>
+        </footer>
       </div>
     </div>
   );
