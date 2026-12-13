@@ -25,7 +25,7 @@ function SeverityBadge({ level }: { level: string }) {
   const upper = level.toUpperCase();
   if (upper === "ERROR") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800">
+      <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-xs font-semibold text-rose-300">
         <AlertCircle className="h-3 w-3" />
         ERROR
       </span>
@@ -33,14 +33,14 @@ function SeverityBadge({ level }: { level: string }) {
   }
   if (upper === "WARNING") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+      <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-200">
         <AlertTriangle className="h-3 w-3" />
         WARNING
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-800">
+    <span className="inline-flex items-center gap-1 rounded-full border border-[#333333] bg-[#191919] px-2.5 py-0.5 text-xs font-semibold text-[#D4D4D4]">
       <Info className="h-3 w-3" />
       INFO
     </span>
@@ -101,11 +101,11 @@ export function AdminSystemLogsPage() {
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900">
-            <ScrollText className="h-6 w-6 text-indigo-600" />
+          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#F5F5F5]">
+            <ScrollText className="h-6 w-6 text-[#C9A66B]" />
             Operational System Logs
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#A3A3A3]">
             Inspect persisted application &amp; pipeline operational events separately from admin
             audit actions. Secrets and local server paths are automatically scrubbed.
           </p>
@@ -115,7 +115,7 @@ export function AdminSystemLogsPage() {
           type="button"
           onClick={() => void logsQuery.refetch()}
           disabled={logsQuery.isFetching}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#292929] bg-[#171717] px-3 py-1.5 text-sm font-medium text-[#F5F5F5] hover:bg-[#202020] disabled:opacity-50"
         >
           <RefreshCw className={`h-4 w-4 ${logsQuery.isFetching ? "animate-spin" : ""}`} />
           Refresh
@@ -125,10 +125,10 @@ export function AdminSystemLogsPage() {
       <AdminSubNav />
 
       {/* Filter Bar */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-[#292929] bg-[#111111] p-4">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative lg:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#737373]" />
             <input
               type="text"
               aria-label="Search system logs"
@@ -138,7 +138,7 @@ export function AdminSystemLogsPage() {
                 setOffset(0);
               }}
               placeholder="Search message or module..."
-              className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-xl border border-[#292929] bg-[#191919] py-2 pl-9 pr-3 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#525252] focus:outline-none"
             />
           </div>
 
@@ -149,7 +149,7 @@ export function AdminSystemLogsPage() {
               setLevelFilter(e.target.value as "" | SystemLogLevel);
               setOffset(0);
             }}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
           >
             <option value="">All Severities</option>
             <option value="INFO">INFO</option>
@@ -164,7 +164,7 @@ export function AdminSystemLogsPage() {
               setModuleFilter(e.target.value);
               setOffset(0);
             }}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
           >
             <option value="">All Modules</option>
             {availableModules.map((mod) => (
@@ -182,7 +182,7 @@ export function AdminSystemLogsPage() {
               setStartDate(e.target.value);
               setOffset(0);
             }}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
           />
 
           <input
@@ -193,7 +193,7 @@ export function AdminSystemLogsPage() {
               setEndDate(e.target.value);
               setOffset(0);
             }}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
           />
         </div>
 
@@ -202,7 +202,7 @@ export function AdminSystemLogsPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-medium text-indigo-600 hover:underline"
+              className="text-xs font-medium text-[#C9A66B] hover:underline"
             >
               Clear Filters
             </button>
@@ -212,33 +212,33 @@ export function AdminSystemLogsPage() {
 
       {/* Results Area */}
       {logsQuery.isLoading ? (
-        <div className="flex items-center gap-2 py-12 text-sm text-slate-500">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+        <div className="flex items-center gap-2 py-12 text-sm text-[#A3A3A3]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#F5F5F5]" />
           Loading operational system logs...
         </div>
       ) : logsQuery.isError ? (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800"
+          className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-5 text-sm text-rose-200"
         >
           {extractApiErrorMessage(logsQuery.error, "Unable to load operational system logs.")}
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
-          <ShieldCheck className="mx-auto h-8 w-8 text-slate-300" />
-          <p className="mt-2 text-sm font-medium text-slate-700">
+        <div className="rounded-2xl border border-[#292929] bg-[#111111] p-10 text-center">
+          <ShieldCheck className="mx-auto h-8 w-8 text-[#525252]" />
+          <p className="mt-2 text-sm font-medium text-[#F5F5F5]">
             No operational log entries match the current filters.
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#737373]">
             Logs are persisted to PostgreSQL as platform operations occur; historical console-only
             events are not backfilled.
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-[#292929] bg-[#111111]">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <table className="min-w-full divide-y divide-[#242424] text-left text-sm">
+              <thead className="bg-[#0D0D0D] text-xs font-semibold uppercase tracking-wide text-[#737373]">
                 <tr>
                   <th className="px-4 py-3">Timestamp</th>
                   <th className="px-4 py-3">Severity</th>
@@ -247,28 +247,28 @@ export function AdminSystemLogsPage() {
                   <th className="px-4 py-3 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#242424]">
                 {items.map((entry) => (
-                  <tr key={entry.log_id} className="hover:bg-slate-50">
-                    <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500">
+                  <tr key={entry.log_id} className="hover:bg-[#171717]">
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-[#737373]">
                       {new Date(entry.created_at).toLocaleString()}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3">
                       <SeverityBadge level={entry.level} />
                     </td>
                     <td className="whitespace-nowrap px-4 py-3">
-                      <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-700">
+                      <span className="rounded border border-[#292929] bg-[#191919] px-2 py-0.5 font-mono text-xs text-[#D4D4D4]">
                         {entry.module}
                       </span>
                     </td>
-                    <td className="max-w-md truncate px-4 py-3 text-slate-800" title={entry.message}>
+                    <td className="max-w-md truncate px-4 py-3 text-[#F5F5F5]" title={entry.message}>
                       {entry.message}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-right">
                       <button
                         type="button"
                         onClick={() => setSelectedLogId(entry.log_id)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#292929] bg-[#171717] px-2.5 py-1 text-xs font-medium text-[#F5F5F5] hover:bg-[#202020]"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         Inspect
@@ -280,7 +280,7 @@ export function AdminSystemLogsPage() {
             </table>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#242424] bg-[#0D0D0D] px-4 py-3 text-xs text-[#A3A3A3]">
             <span>
               Showing {offset + 1}–{Math.min(offset + PAGE_LIMIT, total)} of {total} entries
             </span>
@@ -289,7 +289,7 @@ export function AdminSystemLogsPage() {
                 type="button"
                 disabled={offset === 0}
                 onClick={() => setOffset((prev) => Math.max(0, prev - PAGE_LIMIT))}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#292929] bg-[#171717] px-2.5 py-1 font-medium text-[#F5F5F5] hover:bg-[#202020] disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 Previous
@@ -298,7 +298,7 @@ export function AdminSystemLogsPage() {
                 type="button"
                 disabled={offset + PAGE_LIMIT >= total}
                 onClick={() => setOffset((prev) => prev + PAGE_LIMIT)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#292929] bg-[#171717] px-2.5 py-1 font-medium text-[#F5F5F5] hover:bg-[#202020] disabled:opacity-40"
               >
                 Next
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -314,32 +314,32 @@ export function AdminSystemLogsPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="log-detail-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
         >
-          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-slate-200 bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-              <h3 id="log-detail-title" className="text-lg font-semibold text-slate-900">
+          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#292929] bg-[#111111] p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#242424] pb-3">
+              <h3 id="log-detail-title" className="text-lg font-semibold text-[#F5F5F5]">
                 Operational Log Details
               </h3>
               <button
                 type="button"
                 aria-label="Close log details"
                 onClick={() => setSelectedLogId(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1 text-[#737373] hover:bg-[#202020] hover:text-[#F5F5F5]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
             {detailQuery.isLoading ? (
-              <div className="flex items-center gap-2 py-8 text-sm text-slate-500">
-                <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+              <div className="flex items-center gap-2 py-8 text-sm text-[#A3A3A3]">
+                <Loader2 className="h-5 w-5 animate-spin text-[#F5F5F5]" />
                 Loading sanitized log entry...
               </div>
             ) : detailQuery.isError ? (
               <div
                 role="alert"
-                className="mt-4 rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+                className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200"
               >
                 {extractApiErrorMessage(detailQuery.error, "Unable to fetch log details.")}
               </div>
@@ -347,45 +347,45 @@ export function AdminSystemLogsPage() {
               <div className="mt-4 space-y-4 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
                   <SeverityBadge level={detailQuery.data.level} />
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-700">
+                  <span className="rounded border border-[#292929] bg-[#191919] px-2 py-0.5 font-mono text-xs text-[#D4D4D4]">
                     {detailQuery.data.module}
                   </span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-[#737373]">
                     {new Date(detailQuery.data.created_at).toLocaleString()}
                   </span>
                 </div>
 
-                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <div className="rounded-xl border border-[#242424] bg-[#0D0D0D] p-3">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                     Sanitized Message
                   </div>
-                  <p className="mt-1 whitespace-pre-wrap text-slate-900">
+                  <p className="mt-1 whitespace-pre-wrap text-[#F5F5F5]">
                     {detailQuery.data.message}
                   </p>
                 </div>
 
-                <div className="grid gap-2 text-xs text-slate-600 sm:grid-cols-2">
+                <div className="grid gap-2 text-xs text-[#A3A3A3] sm:grid-cols-2">
                   <div>
-                    Log ID: <span className="font-mono text-slate-800">{detailQuery.data.log_id}</span>
+                    Log ID: <span className="font-mono text-[#F5F5F5]">{detailQuery.data.log_id}</span>
                   </div>
                   <div>
                     User ID:{" "}
-                    <span className="font-mono text-slate-800">
+                    <span className="font-mono text-[#F5F5F5]">
                       {detailQuery.data.user_id ?? "System"}
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  <div className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                     Sanitized Metadata JSON
                   </div>
                   {detailQuery.data.metadata_json ? (
-                    <pre className="mt-1.5 max-h-64 overflow-auto rounded-lg border border-slate-200 bg-slate-900 p-3 text-xs text-slate-100">
+                    <pre className="mt-1.5 max-h-64 overflow-auto rounded-xl border border-[#242424] bg-[#080808] p-3 text-xs text-[#D4D4D4]">
                       {JSON.stringify(detailQuery.data.metadata_json, null, 2)}
                     </pre>
                   ) : (
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-[#737373]">
                       No structured metadata attached to this log entry.
                     </p>
                   )}

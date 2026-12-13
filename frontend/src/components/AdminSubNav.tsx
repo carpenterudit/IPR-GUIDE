@@ -1,4 +1,3 @@
-import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   ClipboardCheck,
   Database,
@@ -7,66 +6,66 @@ import {
   ScrollText,
   Users,
 } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 export function AdminSubNav() {
   const location = useLocation();
-  const [searchParams] = useSearchParams();
-  const currentTab = searchParams.get("tab") || "overview";
-
+  const params = new URLSearchParams(location.search);
+  const currentTab = params.get("tab") ?? "overview";
   const isDashboardRoot = location.pathname === "/admin";
 
   const linkClass = (active: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+    `inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
       active
-        ? "bg-gradient-to-r from-[#7775E8] to-[#478BFA] text-white shadow-sm"
-        : "text-slate-600 hover:bg-white/80 hover:text-[#27264D]"
+        ? "border-[#F5F5F5]/20 bg-[#F5F5F5] text-[#080808] shadow-sm"
+        : "border-transparent text-[#A3A3A3] hover:border-[#292929] hover:bg-[#191919] hover:text-[#F5F5F5]"
     }`;
 
   return (
     <nav
-      aria-label="Admin section navigation"
-      className="ipr-glass flex flex-wrap items-center gap-1.5 rounded-2xl p-1.5"
+      aria-label="Admin sections"
+      className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#292929] bg-[#111111] p-1.5"
     >
       <Link
         to="/admin"
         className={linkClass(isDashboardRoot && currentTab === "overview")}
       >
-        <LayoutDashboard className="h-4 w-4" />
+        <LayoutDashboard className="h-3.5 w-3.5" />
         Admin Dashboard
       </Link>
       <Link
         to="/admin?tab=users"
         className={linkClass(isDashboardRoot && currentTab === "users")}
       >
-        <Users className="h-4 w-4" />
+        <Users className="h-3.5 w-3.5" />
         User Management
       </Link>
       <Link
         to="/admin?tab=tickets"
         className={linkClass(isDashboardRoot && currentTab === "tickets")}
       >
-        <LifeBuoy className="h-4 w-4" />
+        <LifeBuoy className="h-3.5 w-3.5" />
         Support Queue
       </Link>
       <Link
         to="/admin?tab=activity"
         className={linkClass(isDashboardRoot && currentTab === "activity")}
       >
-        <ClipboardCheck className="h-4 w-4" />
+        <ClipboardCheck className="h-3.5 w-3.5" />
         Activity Log
       </Link>
       <Link
         to="/admin/data-sources"
         className={linkClass(location.pathname.startsWith("/admin/data-sources"))}
       >
-        <Database className="h-4 w-4" />
+        <Database className="h-3.5 w-3.5" />
         Data Sources
       </Link>
       <Link
         to="/admin/system-logs"
         className={linkClass(location.pathname.startsWith("/admin/system-logs"))}
       >
-        <ScrollText className="h-4 w-4" />
+        <ScrollText className="h-3.5 w-3.5" />
         System Logs
       </Link>
     </nav>

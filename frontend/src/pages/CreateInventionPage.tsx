@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { extractApiErrorMessage } from "../api/client";
+import { ArrowLeft, Compass, FileCheck2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
 import { createInvention } from "../api/inventionApi";
+import { extractApiErrorMessage } from "../api/client";
 import { InventionForm } from "../components/InventionForm";
-import { InventionPayload } from "../types/api";
+import { PatentBlueprintPanelSvg } from "../components/MonochromeIllustrations";
+import type { InventionPayload } from "../types/api";
 
 export function CreateInventionPage() {
   const navigate = useNavigate();
@@ -23,15 +25,28 @@ export function CreateInventionPage() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h1 className="text-2xl font-bold text-slate-900">New Invention Submission</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Enter your invention details below or save as a draft first to attach PDF, DOCX, or TXT
-          documents.
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mb-6">
+        <Link
+          to="/inventions"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A3A3A3] transition hover:text-[#F5F5F5]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Inventions
+        </Link>
+        <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#737373]">
+          Disclosure Authoring
         </p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-[#F5F5F5]">
+          New Invention Submission
+        </h1>
+        <p className="mt-1 text-sm text-[#A3A3A3]">
+          Capture problem statement, technical architecture, advantages, and background prior art.
+        </p>
+      </div>
 
-        <div className="mt-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="rounded-2xl border border-[#292929] bg-[#111111] p-6 shadow-studio lg:col-span-8">
           <InventionForm
             isSubmitting={createMutation.isPending}
             errorMessage={errorMsg}
@@ -46,6 +61,38 @@ export function CreateInventionPage() {
             onCancel={() => navigate("/inventions")}
           />
         </div>
+
+        <aside className="space-y-4 lg:col-span-4">
+          <div className="rounded-2xl border border-[#292929] bg-[#111111] p-5">
+            <div className="overflow-hidden rounded-xl border border-[#242424] bg-[#0B0B0B] p-3">
+              <PatentBlueprintPanelSvg className="h-32 w-full" />
+            </div>
+            <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#A3A3A3]">
+              <Compass className="h-3.5 w-3.5 text-[#C9A66B]" />
+              Drafting Guidance
+            </div>
+            <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-[#A3A3A3]">
+              <li className="flex items-start gap-2">
+                <FileCheck2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#737373]" />
+                <span>
+                  Focus on concrete mechanisms, structural components, signal flows, or quantitative parameters rather than marketing claims.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <FileCheck2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#737373]" />
+                <span>
+                  Separating <strong className="text-[#D4D4D4]">Key Technical Features</strong> improves downstream AI feature extraction and prior-art query precision.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <FileCheck2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#737373]" />
+                <span>
+                  Save as a draft anytime; you can upload supporting PDF, DOCX, or TXT disclosures once created.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </aside>
       </div>
     </div>
   );

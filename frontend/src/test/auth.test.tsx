@@ -88,17 +88,17 @@ describe("Authentication Context & Auth Flows (M2 & M9.3)", () => {
     );
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: /Sign in to IPR Guide/i })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: /Welcome back\./i })).toBeInTheDocument();
     });
 
-    const emailInput = screen.getByLabelText("Email Address");
+    const emailInput = screen.getByLabelText(/Email address/i);
     const passwordInput = screen.getByLabelText("Password");
     expect(emailInput).toBeRequired();
     expect(passwordInput).toBeRequired();
 
     const getSignInSubmitButton = () =>
       screen
-        .getAllByRole("button", { name: "Sign In" })
+        .getAllByRole("button", { name: /^Sign in$/i })
         .find((el) => (el as HTMLButtonElement).type === "submit")!;
 
     await user.type(emailInput, "alice@example.edu");
@@ -138,17 +138,17 @@ describe("Authentication Context & Auth Flows (M2 & M9.3)", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByLabelText("Email Address")).toBeInTheDocument();
+      expect(screen.getByLabelText(/Email address/i)).toBeInTheDocument();
     });
 
-    fireEvent.change(screen.getByLabelText("Email Address"), {
+    fireEvent.change(screen.getByLabelText(/Email address/i), {
       target: { value: "alice@example.edu" },
     });
     fireEvent.change(screen.getByLabelText("Password"), {
       target: { value: "Secret123" },
     });
     const signInSubmit = screen
-      .getAllByRole("button", { name: "Sign In" })
+      .getAllByRole("button", { name: /^Sign in$/i })
       .find((el) => (el as HTMLButtonElement).type === "submit")!;
     fireEvent.click(signInSubmit);
 
@@ -167,7 +167,7 @@ describe("Authentication Context & Auth Flows (M2 & M9.3)", () => {
     });
     await waitFor(() => {
       const enabledBtn = screen
-        .getAllByRole("button", { name: "Sign In" })
+        .getAllByRole("button", { name: /^Sign in$/i })
         .find((el) => (el as HTMLButtonElement).type === "submit")!;
       expect(enabledBtn).toBeEnabled();
     });
@@ -190,15 +190,13 @@ describe("Authentication Context & Auth Flows (M2 & M9.3)", () => {
     );
 
     await waitFor(() => {
-      expect(
-        screen.getByRole("heading", { name: /Create your IPR Guide account/i })
-      ).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: /Create account/i })).toBeInTheDocument();
     });
 
     await user.type(screen.getByLabelText("Full Name"), "Alice Inventor");
     await user.selectOptions(screen.getByLabelText("Role / Category"), "inventor");
     await user.type(screen.getByLabelText("Organization"), "Tech University");
-    await user.type(screen.getByLabelText("Email Address"), "alice@example.edu");
+    await user.type(screen.getByLabelText(/Email address/i), "alice@example.edu");
     await user.type(screen.getByLabelText("Password"), "LettersOnly!");
     await user.click(screen.getByRole("button", { name: "Create Account" }));
 
@@ -236,14 +234,14 @@ describe("Authentication Context & Auth Flows (M2 & M9.3)", () => {
     });
 
     // Submit with invalid email (bypassing native HTML email check via fireEvent.submit)
-    await user.type(screen.getByLabelText("Email Address"), "not-an-email");
+    await user.type(screen.getByLabelText(/Email address/i), "not-an-email");
     fireEvent.submit(screen.getByRole("button", { name: "Send Reset Request" }).closest("form")!);
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Please enter a valid email address."
     );
 
-    await user.clear(screen.getByLabelText("Email Address"));
-    await user.type(screen.getByLabelText("Email Address"), "alice@example.edu");
+    await user.clear(screen.getByLabelText(/Email address/i));
+    await user.type(screen.getByLabelText(/Email address/i), "alice@example.edu");
     await user.click(screen.getByRole("button", { name: "Send Reset Request" }));
 
     expect(
@@ -319,5 +317,42 @@ describe("Authentication Context & Auth Flows (M2 & M9.3)", () => {
       "href",
       "/login"
     );
+  });
+
+  it("renders studio hero, toggles password visibility, toggles Ambient studio motion, and switches auth modes", async () => {
+    const { user } = renderWithProviders(<AuthPage initialMode="login" />, {
+      route: "/login",
+      initialUser: null,
+    });
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: /Welcome back\./i })).toBeInTheDocument();
+    });
+
+    expect(screen.getByText(/Great ideas/i)).toBeInTheDocument();
+    expect(screen.getByText(/a closer look\./i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Preliminary IP research only — not legal advice or a patentability determination\./i)
+    ).toBeInTheDocument();
+
+    const pwField = screen.getByLabelText("Password") as HTMLInputElement;
+    expect(pwField.type).toBe("password");
+    await user.click(screen.getByRole("button", { name: "Show password" }));
+    expect(pwField.type).toBe("text");
+    await user.click(screen.getByRole("button", { name: "Hide password" }));
+    expect(pwField.type).toBe("password");
+
+    const ambientBtn = screen.getByRole("button", { name: /Ambient studio/i });
+    expect(ambientBtn).toHaveAttribute("aria-pressed", "true");
+    await user.click(ambientBtn);
+    expect(screen.getByRole("button", { name: /Ambient paused/i })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    );
+    expect(screen.getByTestId("workspace-background")).toHaveAttribute("data-paused", "true");
+
+    await user.click(screen.getByRole("button", { name: "Create an account" }));
+    expect(screen.getByRole("heading", { name: /Create account/i })).toBeInTheDocument();
+    expect(screen.getByLabelText("Full Name")).toBeInTheDocument();
   });
 });

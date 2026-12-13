@@ -18,11 +18,12 @@ import {
   removeBookmark,
 } from "../api/learningApi";
 import { LearningTopicSummary, TopicLevel } from "../types/api";
+import { LearnCategoryVisual } from "../components/MonochromeIllustrations";
 
 function levelBadge(level: TopicLevel): string {
-  if (level === "beginner") return "bg-emerald-50 text-emerald-700 border-emerald-200";
-  if (level === "intermediate") return "bg-sky-50 text-sky-700 border-sky-200";
-  return "bg-indigo-50 text-indigo-700 border-indigo-200";
+  if (level === "beginner") return "border-emerald-500/30 bg-emerald-500/10 text-emerald-300";
+  if (level === "intermediate") return "border-[#C9A66B]/30 bg-[#C9A66B]/10 text-[#F5C27A]";
+  return "border-[#333333] bg-[#191919] text-[#D4D4D4]";
 }
 
 export function LearnIprPage() {
@@ -73,11 +74,11 @@ export function LearnIprPage() {
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-[#171526]">
-            <BookOpen className="h-6 w-6 text-[#7775E8]" />
+          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#F5F5F5]">
+            <BookOpen className="h-6 w-6 text-[#C9A66B]" />
             Learn IPR — Educational Research Center
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#A3A3A3]">
             Structured guides on intellectual property fundamentals, prior-art search, and invention
             documentation referencing IP India (CGPDTM) and WIPO resources.
           </p>
@@ -85,8 +86,8 @@ export function LearnIprPage() {
       </div>
 
       {/* Mandatory Educational Disclaimer */}
-      <div className="flex items-start gap-2 rounded-2xl border border-amber-300/60 bg-amber-50/80 px-4 py-3 text-xs text-amber-900 backdrop-blur-md">
-        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+      <div className="flex items-start gap-2 rounded-2xl border border-[#292929] bg-[#111111] px-4 py-3 text-xs text-[#A3A3A3]">
+        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A66B]" />
         <span>
           <strong>Educational Content Only (Not Legal Advice):</strong> Guides summarize introductory
           IPR concepts with official reference links. Consult IP India, WIPO, or a registered patent
@@ -97,42 +98,42 @@ export function LearnIprPage() {
       {/* Progress & Bookmarks KPI Bar */}
       {data && (
         <div className="grid gap-4 sm:grid-cols-4">
-          <div className="ipr-glass-card rounded-2xl p-4 sm:col-span-2">
-            <div className="flex items-center justify-between text-xs font-medium text-slate-600">
+          <div className="rounded-2xl border border-[#292929] bg-[#111111] p-4 sm:col-span-2">
+            <div className="flex items-center justify-between text-xs font-medium text-[#A3A3A3]">
               <span>Your Reading Completion</span>
-              <span>
+              <span className="text-[#F5F5F5]">
                 {data.completed_count} / {data.total_topics} topics ({overallPct}%)
               </span>
             </div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#1C1C1C]">
               <div
-                className="h-full rounded-full bg-indigo-600 transition-all"
+                className="h-full rounded-full bg-[#F5F5F5] transition-all"
                 style={{ width: `${overallPct}%` }}
               />
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <div className="text-xs font-medium text-slate-500">In Progress</div>
-            <div className="mt-1 text-xl font-bold text-slate-900">{data.in_progress_count}</div>
+          <div className="rounded-2xl border border-[#292929] bg-[#111111] p-4">
+            <div className="text-xs font-medium text-[#737373]">In Progress</div>
+            <div className="mt-1 text-xl font-bold text-[#F5F5F5]">{data.in_progress_count}</div>
           </div>
 
           <button
             type="button"
             onClick={() => setShowBookmarkedOnly((prev) => !prev)}
-            className={`rounded-xl border p-4 text-left shadow-sm transition ${
+            className={`rounded-2xl border p-4 text-left transition ${
               showBookmarkedOnly
-                ? "border-indigo-500 bg-indigo-50"
-                : "border-slate-200 bg-white hover:border-slate-300"
+                ? "border-[#525252] bg-[#1A1A1A]"
+                : "border-[#292929] bg-[#111111] hover:border-[#3A3A3A]"
             }`}
           >
-            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+            <div className="flex items-center justify-between text-xs font-medium text-[#A3A3A3]">
               <span>Saved Bookmarks</span>
-              <Bookmark className="h-4 w-4 text-indigo-600" />
+              <Bookmark className="h-4 w-4 text-[#C9A66B]" />
             </div>
-            <div className="mt-1 text-xl font-bold text-slate-900">
+            <div className="mt-1 text-xl font-bold text-[#F5F5F5]">
               {data.bookmarked_count}{" "}
-              <span className="text-xs font-normal text-indigo-700">
+              <span className="text-xs font-normal text-[#A3A3A3]">
                 {showBookmarkedOnly ? "(Filtered)" : "(Click to filter)"}
               </span>
             </div>
@@ -142,8 +143,8 @@ export function LearnIprPage() {
 
       {/* Recently Viewed */}
       {data && data.recently_viewed.length > 0 && (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="rounded-2xl border border-[#292929] bg-[#111111] p-4">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
             Recently Viewed Topics
           </h2>
           <div className="mt-2.5 flex flex-wrap gap-2">
@@ -151,12 +152,12 @@ export function LearnIprPage() {
               <Link
                 key={rv.topic_id}
                 to={`/learn/${rv.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/40"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#292929] bg-[#171717] px-3 py-1.5 text-xs font-medium text-[#D4D4D4] hover:border-[#3A3A3A] hover:bg-[#202020] hover:text-[#F5F5F5]"
               >
                 {rv.progress_status === "completed" ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                 ) : (
-                  <Clock className="h-3.5 w-3.5 text-indigo-600" />
+                  <Clock className="h-3.5 w-3.5 text-[#C9A66B]" />
                 )}
                 {rv.title}
               </Link>
@@ -166,22 +167,22 @@ export function LearnIprPage() {
       )}
 
       {/* Search & Filters */}
-      <div className="flex flex-wrap gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap gap-3 rounded-2xl border border-[#292929] bg-[#111111] p-4">
         <div className="relative flex-1 min-w-[220px]">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#737373]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search IPR topics, patents, prior-art guides..."
-            className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-xl border border-[#292929] bg-[#191919] py-2 pl-9 pr-3 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#525252] focus:outline-none"
           />
         </div>
 
         <select
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          className="rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
         >
           <option value="">All Categories</option>
           {(categoriesQuery.data?.items ?? []).map((c) => (
@@ -194,7 +195,7 @@ export function LearnIprPage() {
         <select
           value={selectedLevel}
           onChange={(e) => setSelectedLevel(e.target.value as "" | TopicLevel)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+          className="rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
         >
           <option value="">All Levels</option>
           <option value="beginner">Beginner</option>
@@ -205,20 +206,20 @@ export function LearnIprPage() {
 
       {/* Loading / Error / Empty */}
       {topicsQuery.isLoading && (
-        <div className="flex items-center gap-2 py-8 text-sm text-slate-500">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+        <div className="flex items-center gap-2 py-8 text-sm text-[#A3A3A3]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#F5F5F5]" />
           Loading educational topics...
         </div>
       )}
 
       {topicsQuery.isError && (
-        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+        <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200">
           {extractApiErrorMessage(topicsQuery.error, "Unable to load Learn IPR topics.")}
         </div>
       )}
 
       {!topicsQuery.isLoading && visibleItems.length === 0 && (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-dashed border-[#2E2E2E] bg-[#111111] p-8 text-center text-sm text-[#A3A3A3]">
           No learning topics match your current search or filter selection.
         </div>
       )}
@@ -228,11 +229,12 @@ export function LearnIprPage() {
         {visibleItems.map((topic) => (
           <article
             key={topic.topic_id}
-            className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-200"
+            className="flex flex-col justify-between rounded-2xl border border-[#292929] bg-[#111111] p-5 transition hover:border-[#3A3A3A]"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <LearnCategoryVisual category={topic.category} className="h-8 w-8 shrink-0" />
                   <span
                     className={`rounded-full border px-2 py-0.5 text-[11px] font-medium capitalize ${levelBadge(
                       topic.level
@@ -240,7 +242,7 @@ export function LearnIprPage() {
                   >
                     {topic.level}
                   </span>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+                  <span className="rounded-md border border-[#292929] bg-[#191919] px-2 py-0.5 text-[11px] text-[#D4D4D4]">
                     {topic.category}
                   </span>
                 </div>
@@ -250,8 +252,8 @@ export function LearnIprPage() {
                   onClick={() => toggleBookmarkMutation.mutate(topic)}
                   className={`rounded p-1 transition ${
                     topic.is_bookmarked
-                      ? "text-indigo-600 hover:bg-indigo-50"
-                      : "text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                      ? "text-[#C9A66B] hover:bg-[#191919]"
+                      : "text-[#737373] hover:bg-[#191919] hover:text-[#D4D4D4]"
                   }`}
                 >
                   <Bookmark
@@ -262,22 +264,22 @@ export function LearnIprPage() {
               </div>
 
               <Link to={`/learn/${topic.slug}`} className="mt-3 block group">
-                <h3 className="text-base font-semibold text-slate-900 group-hover:text-indigo-600">
+                <h3 className="text-base font-semibold text-[#F5F5F5] group-hover:text-white">
                   {topic.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-600 line-clamp-3">{topic.summary}</p>
+                <p className="mt-1.5 text-sm text-[#A3A3A3] line-clamp-3">{topic.summary}</p>
               </Link>
             </div>
 
-            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
+            <div className="mt-4 flex items-center justify-between border-t border-[#242424] pt-3 text-xs text-[#737373]">
               <span>{topic.estimated_read_minutes} min read</span>
               <span
                 className={`font-medium capitalize ${
                   topic.progress_status === "completed"
-                    ? "text-emerald-700"
+                    ? "text-emerald-400"
                     : topic.progress_status === "in_progress"
-                    ? "text-indigo-700"
-                    : "text-slate-400"
+                    ? "text-[#C9A66B]"
+                    : "text-[#737373]"
                 }`}
               >
                 {topic.progress_status.replace(/_/g, " ")}

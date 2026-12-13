@@ -23,7 +23,7 @@ describe("M9.1 Unified Analysis Pipeline & History Frontend Integration", () => 
       initialUser: null,
     });
     expect(
-      await screen.findByRole("heading", { name: /Sign in to IPR Guide/i })
+      await screen.findByRole("heading", { name: /Welcome back\./i })
     ).toBeInTheDocument();
     unauth.unmount();
 

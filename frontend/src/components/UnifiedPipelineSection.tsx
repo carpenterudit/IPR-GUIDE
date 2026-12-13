@@ -219,12 +219,12 @@ export function UnifiedPipelineSection({
         <div>
           <h2
             id="unified-pipeline-heading"
-            className="flex items-center gap-2 text-lg font-bold text-[#171526]"
+            className="flex items-center gap-2 text-lg font-semibold text-[#F5F5F5]"
           >
-            <Activity className="h-5 w-5 text-[#7775E8]" />
+            <Activity className="h-5 w-5 text-[#C9A66B]" />
             Unified Analysis Pipeline (End-to-End)
           </h2>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#A3A3A3]">
             Execute document validation, AI feature extraction, prior-art search, similarity &amp;
             gap comparison, and optional PDF report generation in one orchestrated run.
           </p>
@@ -233,9 +233,9 @@ export function UnifiedPipelineSection({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/analyses"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#7775E8]/25 bg-white/85 px-3 py-2 text-sm font-semibold text-[#27264D] transition hover:bg-white"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#292929] bg-[#171717] px-3 py-2 text-sm font-semibold text-[#F5F5F5] transition hover:bg-[#202020]"
           >
-            <History className="h-4 w-4 text-[#7775E8]" />
+            <History className="h-4 w-4 text-[#C9A66B]" />
             Analysis History
           </Link>
           <button
@@ -258,13 +258,13 @@ export function UnifiedPipelineSection({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-5 border-t border-slate-100 pt-3 text-xs text-slate-700">
+      <div className="mt-4 flex flex-wrap items-center gap-5 border-t border-[#242424] pt-3 text-xs text-[#D4D4D4]">
         <label className="inline-flex items-center gap-2">
           <input
             type="checkbox"
             checked={generateReport}
             onChange={(e) => setGenerateReport(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+            className="h-4 w-4 rounded border-[#333333] bg-[#191919] text-[#F5F5F5] focus:ring-[#F5F5F5]"
           />
           <span>Generate PDF report automatically</span>
         </label>
@@ -275,7 +275,7 @@ export function UnifiedPipelineSection({
             checked={includeAppendixUrls}
             disabled={!generateReport}
             onChange={(e) => setIncludeAppendixUrls(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 disabled:opacity-50"
+            className="h-4 w-4 rounded border-[#333333] bg-[#191919] text-[#F5F5F5] focus:ring-[#F5F5F5] disabled:opacity-50"
           />
           <span>Include source URL appendix in PDF</span>
         </label>
@@ -285,14 +285,14 @@ export function UnifiedPipelineSection({
             type="checkbox"
             checked={forceRerun}
             onChange={(e) => setForceRerun(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+            className="h-4 w-4 rounded border-[#333333] bg-[#191919] text-[#F5F5F5] focus:ring-[#F5F5F5]"
           />
           <span>Force re-run all stages</span>
         </label>
       </div>
 
       {pipelineRuns.length > 1 && (
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#A3A3A3]">
           <label htmlFor="invention-pipeline-run-select" className="font-medium">
             Pipeline Run:
           </label>
@@ -304,7 +304,7 @@ export function UnifiedPipelineSection({
               setActionError(null);
               setSelectedAnalysisId(e.target.value);
             }}
-            className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-800"
+            className="rounded-lg border border-[#292929] bg-[#191919] px-2.5 py-1 text-xs text-[#F5F5F5]"
           >
             {pipelineRuns.map((run) => (
               <option key={run.analysis_id} value={run.analysis_id}>
@@ -318,7 +318,7 @@ export function UnifiedPipelineSection({
       {actionError && (
         <div
           role="alert"
-          className="mt-4 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
+          className="mt-4 flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200"
         >
           <ShieldAlert className="h-4 w-4 shrink-0" />
           <span>{actionError}</span>
@@ -328,7 +328,7 @@ export function UnifiedPipelineSection({
       {fatalStatusError && (
         <div
           role="alert"
-          className="mt-4 flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
+          className="mt-4 flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200"
         >
           <ShieldAlert className="h-4 w-4 shrink-0" />
           <span>{fatalStatusError}</span>
@@ -336,8 +336,8 @@ export function UnifiedPipelineSection({
       )}
 
       {statusQuery.isLoading && activeAnalysisId && !currentPipeline && (
-        <div className="mt-4 flex items-center gap-2 text-sm text-slate-500">
-          <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+        <div className="mt-4 flex items-center gap-2 text-sm text-[#A3A3A3]">
+          <Loader2 className="h-4 w-4 animate-spin text-[#F5F5F5]" />
           Loading pipeline status...
         </div>
       )}
@@ -358,7 +358,7 @@ export function UnifiedPipelineSection({
       )}
 
       {!activeAnalysisId && !historyQuery.isLoading && (
-        <p className="mt-4 rounded-lg border border-dashed border-slate-200 bg-slate-50 p-3 text-xs text-slate-500">
+        <p className="mt-4 rounded-xl border border-dashed border-[#2E2E2E] bg-[#0D0D0D] p-3 text-xs text-[#A3A3A3]">
           No unified pipeline run has been executed for this invention yet. Click{" "}
           <strong>Run Full Analysis Pipeline</strong> above to start all research stages
           automatically, or run individual modules below.

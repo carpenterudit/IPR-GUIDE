@@ -54,7 +54,7 @@ export function formatPipelineStageLabel(stage: string): string {
 export function PipelineStatusBadge({ status }: { status: string }) {
   if (status === "completed") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
+      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
         <CheckCircle2 className="h-3.5 w-3.5" />
         Completed
       </span>
@@ -62,7 +62,7 @@ export function PipelineStatusBadge({ status }: { status: string }) {
   }
   if (status === "completed_with_warnings") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+      <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-200">
         <AlertTriangle className="h-3.5 w-3.5" />
         Completed with Warnings
       </span>
@@ -70,7 +70,7 @@ export function PipelineStatusBadge({ status }: { status: string }) {
   }
   if (status === "failed") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-semibold text-rose-800">
+      <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-xs font-semibold text-rose-300">
         <XCircle className="h-3.5 w-3.5" />
         Failed
       </span>
@@ -78,14 +78,14 @@ export function PipelineStatusBadge({ status }: { status: string }) {
   }
   if (status === "processing") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold text-indigo-800">
+      <span className="inline-flex items-center gap-1 rounded-full border border-[#333333] bg-[#191919] px-2.5 py-0.5 text-xs font-semibold text-[#C9A66B]">
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
         Processing
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+    <span className="inline-flex items-center gap-1 rounded-full border border-[#292929] bg-[#191919] px-2.5 py-0.5 text-xs font-semibold text-[#A3A3A3]">
       <Clock className="h-3.5 w-3.5" />
       {status === "queued" ? "Queued" : status}
     </span>
@@ -155,26 +155,26 @@ export function PipelineStageTimeline({
     Boolean(onRetry);
 
   return (
-    <div className="space-y-4 rounded-lg border border-slate-200 bg-slate-50/70 p-4">
+    <div className="space-y-4 rounded-2xl border border-[#292929] bg-[#0D0D0D] p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <PipelineStatusBadge status={pipeline.status} />
-          <span className="text-sm font-medium text-slate-800">
+          <span className="text-sm font-medium text-[#F5F5F5]">
             Stage: {formatPipelineStageLabel(pipeline.current_stage)}
           </span>
-          <span className="rounded bg-white px-2 py-0.5 font-mono text-xs text-slate-600">
+          <span className="rounded border border-[#292929] bg-[#171717] px-2 py-0.5 font-mono text-xs text-[#A3A3A3]">
             {progress}%
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#737373]">
           <span>Updated {new Date(pipeline.updated_at).toLocaleString()}</span>
           {onRefreshStatus && (
             <button
               type="button"
               onClick={onRefreshStatus}
               disabled={isRefreshing}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-60"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#292929] bg-[#171717] px-2.5 py-1 text-xs font-medium text-[#F5F5F5] hover:bg-[#202020] disabled:opacity-60"
             >
               <RefreshCw className={`h-3 w-3 ${isRefreshing ? "animate-spin" : ""}`} />
               Refresh Status
@@ -204,28 +204,28 @@ export function PipelineStageTimeline({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress}
-        className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200"
+        className="h-2.5 w-full overflow-hidden rounded-full bg-[#1C1C1C]"
       >
         <div
           className={`h-full rounded-full transition-all duration-300 ${
             pipeline.status === "failed"
               ? "bg-rose-500"
               : pipeline.status === "completed_with_warnings"
-                ? "bg-amber-500"
+                ? "bg-[#C9A66B]"
                 : pipeline.status === "completed"
-                  ? "bg-emerald-600"
-                  : "bg-indigo-600"
+                  ? "bg-emerald-400"
+                  : "bg-[#F5F5F5]"
           }`}
           style={{ width: `${progress}%` }}
         />
       </div>
 
       {executionNote && (
-        <p className="text-xs text-slate-600">{executionNote}</p>
+        <p className="text-xs text-[#A3A3A3]">{executionNote}</p>
       )}
 
       {retryInfoBanner && (
-        <div className="flex items-start gap-2 rounded-md border border-indigo-200 bg-indigo-50 p-2.5 text-xs text-indigo-800">
+        <div className="flex items-start gap-2 rounded-xl border border-[#292929] bg-[#141414] p-2.5 text-xs text-[#D4D4D4]">
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{retryInfoBanner}</span>
         </div>
@@ -234,7 +234,7 @@ export function PipelineStageTimeline({
       {pollingWarning && (
         <div
           role="status"
-          className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-800"
+          className="flex items-start gap-2 rounded-xl border border-amber-500/25 bg-amber-500/10 p-2.5 text-xs text-amber-200"
         >
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{pollingWarning}</span>
@@ -244,7 +244,7 @@ export function PipelineStageTimeline({
       {pipeline.error_message && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-md border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700"
+          className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200"
         >
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
           <div>
@@ -255,7 +255,7 @@ export function PipelineStageTimeline({
       )}
 
       {pipeline.warnings && pipeline.warnings.length > 0 && (
-        <div className="rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+        <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-amber-200">
           <div className="mb-1 flex items-center gap-1.5 font-semibold">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
             Pipeline Warnings ({pipeline.warnings.length})
@@ -297,36 +297,36 @@ export function PipelineStageTimeline({
               key={stage.key}
               className={`rounded-md border p-2.5 text-xs ${
                 isFailed
-                  ? "border-rose-300 bg-rose-50 text-rose-900"
+                  ? "border-rose-500/30 bg-rose-500/10 text-rose-200"
                   : isCompleted
-                    ? "border-emerald-200 bg-white text-slate-800"
+                    ? "border-emerald-500/25 bg-[#141414] text-[#F5F5F5]"
                     : isActive
-                      ? "border-indigo-300 bg-indigo-50/70 text-indigo-950"
-                      : "border-slate-200 bg-white/70 text-slate-500"
+                      ? "border-[#525252] bg-[#1A1A1A] text-[#F5F5F5]"
+                      : "border-[#242424] bg-[#111111] text-[#737373]"
               }`}
             >
               <div className="flex items-center justify-between gap-2 font-medium">
                 <span className="flex items-center gap-1.5">
                   {isFailed ? (
-                    <XCircle className="h-3.5 w-3.5 text-rose-600" />
+                    <XCircle className="h-3.5 w-3.5 text-rose-400" />
                   ) : isCompleted ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
                   ) : isSkippedReport ? (
-                    <SkipForward className="h-3.5 w-3.5 text-slate-400" />
+                    <SkipForward className="h-3.5 w-3.5 text-[#737373]" />
                   ) : isActive ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-600" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#C9A66B]" />
                   ) : (
-                    <Clock className="h-3.5 w-3.5 text-slate-400" />
+                    <Clock className="h-3.5 w-3.5 text-[#737373]" />
                   )}
                   {stage.label}
                 </span>
                 <span className="font-mono text-[11px]">{stage.targetPercent}%</span>
               </div>
               {summaryText && (
-                <div className="mt-1 pl-5 text-[11px] text-slate-600">{summaryText}</div>
+                <div className="mt-1 pl-5 text-[11px] text-[#A3A3A3]">{summaryText}</div>
               )}
               {isSkippedReport && !summaryText && (
-                <div className="mt-1 pl-5 text-[11px] text-slate-500">
+                <div className="mt-1 pl-5 text-[11px] text-[#737373]">
                   Skipped (report disabled)
                 </div>
               )}
@@ -336,8 +336,8 @@ export function PipelineStageTimeline({
       </ol>
 
       {pipeline.legal_disclaimer && (
-        <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-[11px] text-slate-600">
-          <strong className="font-semibold text-slate-700">Notice: </strong>
+        <div className="rounded-xl border border-[#242424] bg-[#111111] px-3 py-2 text-[11px] text-[#A3A3A3]">
+          <strong className="font-semibold text-[#D4D4D4]">Notice: </strong>
           {pipeline.legal_disclaimer}
         </div>
       )}

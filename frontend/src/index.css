@@ -2,64 +2,361 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  --ipr-bg: #080808;
+  --ipr-sidebar: #0c0c0c;
+  --ipr-surface: #111111;
+  --ipr-elevated: #171717;
+  --ipr-input: #191919;
+  --ipr-hover: #202020;
+  --ipr-border: #292929;
+  --ipr-border-strong: #333333;
+  --ipr-text: #f5f5f5;
+  --ipr-text-secondary: #a3a3a3;
+  --ipr-text-muted: #737373;
+  --ipr-cta-bg: #f5f5f5;
+  --ipr-cta-text: #080808;
+  --ipr-ambient-amber: #c9a66b;
+}
+
 @layer base {
   html,
   body {
-    background-color: #f8f6ff;
-    color: #171526;
+    background-color: var(--ipr-bg);
+    color: var(--ipr-text);
     overflow-x: hidden;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #292929 #080808;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #080808;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #292929;
+    border-radius: 9999px;
+    border: 2px solid #080808;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #404040;
   }
 }
 
 @layer components {
   .ipr-glass {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    box-shadow: 0 12px 36px -12px rgba(39, 38, 77, 0.12);
+    background: rgba(17, 17, 17, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid #292929;
+    box-shadow:
+      0 18px 44px -18px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
   }
 
   .ipr-glass-card {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(119, 117, 232, 0.16);
-    box-shadow: 0 10px 30px -12px rgba(39, 38, 77, 0.1);
+    background: #111111;
+    border: 1px solid #292929;
+    box-shadow:
+      0 14px 36px -18px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
   }
 
-  /* Strict clean white document surface for disclosures, previews & report sheets */
+  .ipr-glass-card:hover {
+    border-color: #333333;
+  }
+
+  /* Dark graphite research surface for disclosures, previews & report sheets */
   .ipr-document-sheet {
-    background-color: #ffffff;
-    color: #171526;
-    border: 1px solid rgba(39, 38, 77, 0.12);
-    box-shadow: 0 12px 30px -14px rgba(23, 21, 38, 0.12);
+    background-color: #111111;
+    color: #f5f5f5;
+    border: 1px solid #292929;
+    box-shadow:
+      0 20px 50px -20px rgba(0, 0, 0, 0.88),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
   }
 
+  .ipr-btn-primary,
   .ipr-btn-gradient {
-    background-image: linear-gradient(135deg, #7775e8 0%, #6555d9 52%, #478bfa 100%);
-    color: #ffffff;
-    box-shadow: 0 10px 24px -8px rgba(119, 117, 232, 0.6);
-    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    background-color: #f5f5f5;
+    color: #080808;
+    border: 1px solid #f5f5f5;
+    box-shadow: 0 8px 24px -10px rgba(245, 245, 245, 0.25);
+    transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
   }
 
+  .ipr-btn-primary:hover:not(:disabled),
   .ipr-btn-gradient:hover:not(:disabled) {
+    background-color: #ffffff;
     transform: translateY(-1px);
-    box-shadow: 0 14px 28px -8px rgba(71, 139, 250, 0.55);
-    filter: brightness(1.04);
+    box-shadow: 0 12px 28px -10px rgba(255, 255, 255, 0.28);
+  }
+
+  .ipr-btn-secondary {
+    background-color: #171717;
+    color: #f5f5f5;
+    border: 1px solid #292929;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .ipr-btn-secondary:hover:not(:disabled) {
+    background-color: #202020;
+    border-color: #333333;
   }
 
   .ipr-input {
-    background-color: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(119, 117, 232, 0.25);
-    color: #171526;
+    background-color: #191919;
+    border: 1px solid #292929;
+    color: #f5f5f5;
     transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .ipr-input::placeholder {
+    color: #737373;
   }
 
   .ipr-input:focus {
     outline: none;
-    background-color: #ffffff;
-    border-color: #7775e8;
-    box-shadow: 0 0 0 3px rgba(119, 117, 232, 0.16);
+    background-color: #1d1d1d;
+    border-color: #525252;
+    box-shadow: 0 0 0 3px rgba(245, 245, 245, 0.08);
+  }
+
+  .ipr-editorial-serif {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-float-slow,
+  .ipr-btn-primary,
+  .ipr-btn-gradient,
+  .ipr-glass-card {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
+   Scoped Authentication Studio Design System (.ipr-auth-studio)
+   Isolated layout rules for the full-screen unauthenticated research studio.
+   ============================================================================ */
+
+@keyframes ipr-studio-bulb-breathe {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes ipr-studio-desk-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes ipr-studio-blueprint-drift {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-10px, -6px, 0);
+  }
+}
+
+@keyframes ipr-studio-wave-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateX(0px);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes ipr-studio-leaf-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes ipr-studio-notebook-sheen {
+  0%,
+  100% {
+    opacity: 0.14;
+  }
+  50% {
+    opacity: 0.34;
+  }
+}
+
+.ipr-auth-studio {
+  background-color: #080808;
+  color: #f5f5f5;
+  font-family: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.ipr-auth-serif {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.ipr-auth-glass {
+  background: rgba(20, 20, 20, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 28px 70px -18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.ipr-auth-input {
+  height: 54px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5f5f5;
+  font-size: 15px;
+  color-scheme: dark;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.ipr-auth-input::placeholder {
+  color: #737373;
+}
+
+.ipr-auth-input:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.07);
+}
+
+.ipr-auth-input:-webkit-autofill,
+.ipr-auth-input:-webkit-autofill:hover,
+.ipr-auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f5f5f5;
+  -webkit-box-shadow: 0 0 0 1000px #121212 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.ipr-auth-select option {
+  background-color: #121212;
+  color: #f5f5f5;
+}
+
+.ipr-auth-btn-primary {
+  height: 52px;
+  background-color: #f5f5f5;
+  color: #080808;
+  border-radius: 12px;
+  font-weight: 500;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+.ipr-auth-btn-primary:hover:not(:disabled) {
+  background-color: #ffffff;
+}
+
+.ipr-auth-btn-primary:active:not(:disabled) {
+  transform: scale(0.992);
+}
+
+.ipr-studio-bulb-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ipr-studio-bulb-breathe 8.5s ease-in-out infinite;
+}
+
+.ipr-studio-desk-anim {
+  animation: ipr-studio-desk-glow 8.5s ease-in-out infinite;
+}
+
+.ipr-studio-blueprint-anim {
+  animation: ipr-studio-blueprint-drift 14s ease-in-out infinite;
+}
+
+.ipr-studio-wave-anim {
+  animation: ipr-studio-wave-pulse 6s ease-in-out infinite;
+}
+
+.ipr-studio-leaf-anim {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: ipr-studio-leaf-sway 9s ease-in-out infinite;
+}
+
+.ipr-studio-notebook-anim {
+  animation: ipr-studio-notebook-sheen 10s ease-in-out infinite;
+}
+
+.ipr-auth-studio.ipr-auth-paused .ipr-studio-bulb-anim,
+.ipr-auth-studio.ipr-auth-paused .ipr-studio-desk-anim,
+.ipr-auth-studio.ipr-auth-paused .ipr-studio-blueprint-anim,
+.ipr-auth-studio.ipr-auth-paused .ipr-studio-wave-anim,
+.ipr-auth-studio.ipr-auth-paused .ipr-studio-leaf-anim,
+.ipr-auth-studio.ipr-auth-paused .ipr-studio-notebook-anim {
+  animation: none !important;
+}
+
+@media (max-width: 767px) {
+  .ipr-studio-bulb-anim,
+  .ipr-studio-desk-anim,
+  .ipr-studio-blueprint-anim,
+  .ipr-studio-wave-anim,
+  .ipr-studio-leaf-anim,
+  .ipr-studio-notebook-anim {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ipr-studio-bulb-anim,
+  .ipr-studio-desk-anim,
+  .ipr-studio-blueprint-anim,
+  .ipr-studio-wave-anim,
+  .ipr-studio-leaf-anim,
+  .ipr-studio-notebook-anim {
+    animation: none !important;
   }
 }

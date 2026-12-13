@@ -174,11 +174,11 @@ export function AdminDashboardPage() {
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900">
-            <ShieldCheck className="h-6 w-6 text-indigo-600" />
+          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#F5F5F5]">
+            <ShieldCheck className="h-6 w-6 text-[#C9A66B]" />
             Administration &amp; Platform Governance
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#A3A3A3]">
             Live database metrics, RBAC user management, support triage, data-source governance, and logs.
           </p>
         </div>
@@ -189,21 +189,21 @@ export function AdminDashboardPage() {
       {actionError && (
         <div
           role="alert"
-          className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
         >
           {actionError}
         </div>
       )}
 
       {dashboardQuery.isLoading && (
-        <div className="flex items-center gap-2 py-8 text-sm text-slate-500">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+        <div className="flex items-center gap-2 py-8 text-sm text-[#A3A3A3]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#F5F5F5]" />
           Loading live administration metrics...
         </div>
       )}
 
       {dashboardQuery.isError && (
-        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+        <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200">
           {extractApiErrorMessage(dashboardQuery.error, "Unable to load admin dashboard.")}
         </div>
       )}
@@ -212,39 +212,39 @@ export function AdminDashboardPage() {
         <div className="space-y-6">
           {/* System Health */}
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <Database className="h-4 w-4 text-indigo-600" />
+            <div className="rounded-2xl border border-[#292929] bg-[#111111] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#737373]">
+                <Database className="h-4 w-4 text-[#C9A66B]" />
                 PostgreSQL 16
               </div>
-              <div className="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <div className="mt-2 flex items-center gap-2 text-sm font-semibold text-[#F5F5F5]">
                 {dash.system_health.postgres_status === "healthy" ? (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 ) : (
-                  <ShieldAlert className="h-4 w-4 text-rose-600" />
+                  <ShieldAlert className="h-4 w-4 text-rose-400" />
                 )}
                 {dash.system_health.postgres_status}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                <Activity className="h-4 w-4 text-indigo-600" />
+            <div className="rounded-2xl border border-[#292929] bg-[#111111] p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-[#737373]">
+                <Activity className="h-4 w-4 text-[#C9A66B]" />
                 Redis Cache / Limiter
               </div>
-              <div className="mt-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <div className="mt-2 flex items-center gap-2 text-sm font-semibold text-[#F5F5F5]">
                 {dash.system_health.redis_status === "healthy" ? (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 ) : (
-                  <ShieldAlert className="h-4 w-4 text-amber-600" />
+                  <ShieldAlert className="h-4 w-4 text-amber-300" />
                 )}
                 {dash.system_health.redis_status}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="rounded-2xl border border-[#292929] bg-[#111111] p-4">
+              <div className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                 Active Rate-Limit Store
               </div>
-              <div className="mt-2 text-sm font-semibold capitalize text-slate-900">
+              <div className="mt-2 text-sm font-semibold capitalize text-[#F5F5F5]">
                 {dash.system_health.rate_limit_backend}
               </div>
             </div>
@@ -265,34 +265,34 @@ export function AdminDashboardPage() {
                 `${dash.stats.open_support_tickets} Open · ${dash.stats.in_progress_support_tickets} Active`,
               ],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                <div className="text-xs font-medium text-slate-500">{label}</div>
-                <div className="mt-1.5 text-xl font-bold text-slate-900">{value}</div>
+              <div key={label} className="rounded-2xl border border-[#292929] bg-[#111111] p-4">
+                <div className="text-xs font-medium text-[#737373]">{label}</div>
+                <div className="mt-1.5 text-xl font-bold text-[#F5F5F5]">{value}</div>
               </div>
             ))}
           </div>
 
           {/* Recent Admin Activity */}
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900">Recent Administrative Activity</h2>
+          <div className="rounded-2xl border border-[#292929] bg-[#111111] p-5">
+            <h2 className="text-base font-semibold text-[#F5F5F5]">Recent Administrative Activity</h2>
             {dash.recent_activity.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-500">
+              <p className="mt-3 text-sm text-[#737373]">
                 No administrative actions have been logged yet.
               </p>
             ) : (
-              <div className="mt-3 divide-y divide-slate-100">
+              <div className="mt-3 divide-y divide-[#242424]">
                 {dash.recent_activity.map((item) => (
                   <div key={item.activity_id} className="flex flex-wrap justify-between gap-2 py-2.5 text-sm">
                     <div>
-                      <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                      <span className="rounded border border-[#292929] bg-[#191919] px-2 py-0.5 text-xs font-medium text-[#C9A66B]">
                         {item.action}
                       </span>{" "}
-                      <span className="text-slate-800">{item.summary}</span>
+                      <span className="text-[#F5F5F5]">{item.summary}</span>
                       {item.actor_email && (
-                        <span className="ml-2 text-xs text-slate-500">by {item.actor_email}</span>
+                        <span className="ml-2 text-xs text-[#737373]">by {item.actor_email}</span>
                       )}
                     </div>
-                    <span className="text-xs text-slate-400">
+                    <span className="text-xs text-[#737373]">
                       {new Date(item.created_at).toLocaleString()}
                     </span>
                   </div>
@@ -306,22 +306,22 @@ export function AdminDashboardPage() {
       {tab === "users" && (
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="space-y-4 lg:col-span-2">
-            <div className="flex flex-wrap gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex flex-wrap gap-3 rounded-2xl border border-[#292929] bg-[#111111] p-4">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#737373]" />
                 <input
                   type="text"
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
                   placeholder="Search by name or email..."
-                  className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[#292929] bg-[#191919] py-2 pl-9 pr-3 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#525252] focus:outline-none"
                 />
               </div>
               <select
                 aria-label="Filter users by role"
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value as "" | UserRole)}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                className="rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
               >
                 <option value="">All Roles</option>
                 <option value="user">User</option>
@@ -329,22 +329,22 @@ export function AdminDashboardPage() {
               </select>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-[#292929] bg-[#111111]">
               {usersQuery.isLoading ? (
-                <div className="flex items-center gap-2 p-6 text-sm text-slate-500">
-                  <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+                <div className="flex items-center gap-2 p-6 text-sm text-[#A3A3A3]">
+                  <Loader2 className="h-4 w-4 animate-spin text-[#F5F5F5]" />
                   Loading users...
                 </div>
               ) : (usersQuery.data?.items ?? []).length === 0 ? (
-                <div className="p-6 text-center text-sm text-slate-500">No matching users found.</div>
+                <div className="p-6 text-center text-sm text-[#737373]">No matching users found.</div>
               ) : (
-                <div className="divide-y divide-slate-200">
+                <div className="divide-y divide-[#242424]">
                   {(usersQuery.data?.items ?? []).map((u) => {
                     const isSelf = u.user_id === currentUser?.user_id;
                     return (
                       <div
                         key={u.user_id}
-                        className="flex flex-wrap items-center justify-between gap-3 p-4 hover:bg-slate-50/70"
+                        className="flex flex-wrap items-center justify-between gap-3 p-4 hover:bg-[#171717]"
                       >
                         <button
                           type="button"
@@ -352,25 +352,25 @@ export function AdminDashboardPage() {
                           className="text-left"
                         >
                           <div className="flex items-center gap-2">
-                            <Users className="h-4 w-4 text-slate-400" />
-                            <span className="font-semibold text-slate-900">{u.name}</span>
-                            <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold uppercase text-indigo-700">
+                            <Users className="h-4 w-4 text-[#737373]" />
+                            <span className="font-semibold text-[#F5F5F5]">{u.name}</span>
+                            <span className="rounded border border-[#333333] bg-[#191919] px-2 py-0.5 text-[11px] font-semibold uppercase text-[#C9A66B]">
                               {u.role}
                             </span>
                             <span
                               className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
                                 u.is_active
-                                  ? "bg-emerald-50 text-emerald-700"
-                                  : "bg-rose-50 text-rose-700"
+                                  ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                                  : "border border-rose-500/30 bg-rose-500/10 text-rose-300"
                               }`}
                             >
                               {u.is_active ? "Active" : "Deactivated"}
                             </span>
                             {isSelf && (
-                              <span className="text-[11px] text-slate-400">(You)</span>
+                              <span className="text-[11px] text-[#737373]">(You)</span>
                             )}
                           </div>
-                          <div className="mt-0.5 text-xs text-slate-500">
+                          <div className="mt-0.5 text-xs text-[#A3A3A3]">
                             {u.email} · {u.activity.invention_count} inventions ·{" "}
                             {u.activity.report_count} reports · Joined{" "}
                             {new Date(u.created_at).toLocaleDateString()}
@@ -388,7 +388,7 @@ export function AdminDashboardPage() {
                                 role: e.target.value as UserRole,
                               })
                             }
-                            className="rounded border border-slate-300 px-2 py-1 text-xs disabled:opacity-50"
+                            className="rounded-lg border border-[#292929] bg-[#191919] px-2 py-1 text-xs text-[#F5F5F5] disabled:opacity-50"
                           >
                             <option value="user">user</option>
                             <option value="admin">admin</option>
@@ -405,8 +405,8 @@ export function AdminDashboardPage() {
                             }
                             className={`rounded border px-2.5 py-1 text-xs font-medium disabled:opacity-50 ${
                               u.is_active
-                                ? "border-rose-200 text-rose-700 hover:bg-rose-50"
-                                : "border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                                ? "border-rose-500/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20"
+                                : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20"
                             }`}
                           >
                             {u.is_active ? "Deactivate" : "Activate"}
@@ -420,51 +420,51 @@ export function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+          <div className="rounded-2xl border border-[#292929] bg-[#111111] p-5">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-[#737373]">
               Selected User Details
             </h3>
             {!selectedUserId ? (
-              <p className="mt-3 text-sm text-slate-500">
+              <p className="mt-3 text-sm text-[#737373]">
                 Click any user record on the left to inspect account activity and recent changes.
               </p>
             ) : userDetailQuery.isLoading ? (
-              <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
-                <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+              <div className="mt-4 flex items-center gap-2 text-xs text-[#A3A3A3]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#F5F5F5]" />
                 Loading user details...
               </div>
             ) : userDetailQuery.data ? (
               <div className="mt-3 space-y-3 text-sm">
                 <div>
-                  <div className="font-semibold text-slate-900">{userDetailQuery.data.name}</div>
-                  <div className="text-xs text-slate-500">{userDetailQuery.data.email}</div>
-                  <div className="mt-1 text-xs text-slate-600">
+                  <div className="font-semibold text-[#F5F5F5]">{userDetailQuery.data.name}</div>
+                  <div className="text-xs text-[#A3A3A3]">{userDetailQuery.data.email}</div>
+                  <div className="mt-1 text-xs text-[#A3A3A3]">
                     Category: {userDetailQuery.data.user_category}
                     {userDetailQuery.data.organization
                       ? ` · ${userDetailQuery.data.organization}`
                       : ""}
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div className="rounded bg-slate-50 p-2">
+                <div className="grid grid-cols-2 gap-2 text-xs text-[#D4D4D4]">
+                  <div className="rounded-lg border border-[#242424] bg-[#0D0D0D] p-2">
                     Inventions: <strong>{userDetailQuery.data.activity.invention_count}</strong>
                   </div>
-                  <div className="rounded bg-slate-50 p-2">
+                  <div className="rounded-lg border border-[#242424] bg-[#0D0D0D] p-2">
                     Analyses: <strong>{userDetailQuery.data.activity.analysis_count}</strong>
                   </div>
-                  <div className="rounded bg-slate-50 p-2">
+                  <div className="rounded-lg border border-[#242424] bg-[#0D0D0D] p-2">
                     Searches: <strong>{userDetailQuery.data.activity.search_run_count}</strong>
                   </div>
-                  <div className="rounded bg-slate-50 p-2">
+                  <div className="rounded-lg border border-[#242424] bg-[#0D0D0D] p-2">
                     Reports: <strong>{userDetailQuery.data.activity.report_count}</strong>
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-slate-600">Recent Admin Actions</div>
+                  <div className="text-xs font-semibold text-[#A3A3A3]">Recent Admin Actions</div>
                   {userDetailQuery.data.recent_admin_actions.length === 0 ? (
-                    <p className="mt-1 text-xs text-slate-400">None recorded.</p>
+                    <p className="mt-1 text-xs text-[#737373]">None recorded.</p>
                   ) : (
-                    <ul className="mt-1 space-y-1 text-xs text-slate-600">
+                    <ul className="mt-1 space-y-1 text-xs text-[#D4D4D4]">
                       {userDetailQuery.data.recent_admin_actions.map((act) => (
                         <li key={act.activity_id}>
                           • {act.summary} ({new Date(act.created_at).toLocaleDateString()})
@@ -482,11 +482,11 @@ export function AdminDashboardPage() {
       {tab === "tickets" && (
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-4">
-            <div className="flex flex-wrap gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex flex-wrap gap-3 rounded-2xl border border-[#292929] bg-[#111111] p-4">
               <select
                 value={ticketStatusFilter}
                 onChange={(e) => setTicketStatusFilter(e.target.value as "" | TicketStatus)}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-xs text-[#F5F5F5]"
               >
                 <option value="">All Statuses</option>
                 <option value="Open">Open</option>
@@ -498,7 +498,7 @@ export function AdminDashboardPage() {
               <select
                 value={ticketPriorityFilter}
                 onChange={(e) => setTicketPriorityFilter(e.target.value as "" | TicketPriority)}
-                className="rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-xs text-[#F5F5F5]"
               >
                 <option value="">All Priorities</option>
                 <option value="low">low</option>
@@ -510,12 +510,12 @@ export function AdminDashboardPage() {
 
             <div className="space-y-2">
               {ticketsQuery.isLoading ? (
-                <div className="flex items-center gap-2 p-4 text-sm text-slate-500">
-                  <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+                <div className="flex items-center gap-2 p-4 text-sm text-[#A3A3A3]">
+                  <Loader2 className="h-4 w-4 animate-spin text-[#F5F5F5]" />
                   Loading support queue...
                 </div>
               ) : (ticketsQuery.data?.items ?? []).length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-dashed border-[#2E2E2E] bg-[#111111] p-6 text-center text-sm text-[#A3A3A3]">
                   No support tickets match the active filters.
                 </div>
               ) : (
@@ -524,23 +524,23 @@ export function AdminDashboardPage() {
                     key={t.ticket_id}
                     type="button"
                     onClick={() => setSelectedTicketId(t.ticket_id)}
-                    className={`w-full rounded-xl border bg-white p-4 text-left shadow-sm transition ${
+                    className={`w-full rounded-2xl border bg-[#111111] p-4 text-left transition ${
                       selectedTicketId === t.ticket_id
-                        ? "border-indigo-500 ring-1 ring-indigo-500"
-                        : "border-slate-200 hover:border-slate-300"
+                        ? "border-[#525252] bg-[#161616] ring-1 ring-[#F5F5F5]/20"
+                        : "border-[#292929] hover:border-[#3A3A3A]"
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="flex items-center gap-1.5 text-xs font-semibold text-indigo-700">
+                      <span className="flex items-center gap-1.5 text-xs font-semibold text-[#C9A66B]">
                         <LifeBuoy className="h-3.5 w-3.5" />
                         {t.ticket_number} · {t.category}
                       </span>
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                      <span className="rounded-full border border-[#292929] bg-[#191919] px-2 py-0.5 text-[11px] font-medium text-[#D4D4D4]">
                         {t.status} · {t.priority}
                       </span>
                     </div>
-                    <div className="mt-1 font-semibold text-slate-900">{t.subject}</div>
-                    <div className="mt-1 text-xs text-slate-500">
+                    <div className="mt-1 font-semibold text-[#F5F5F5]">{t.subject}</div>
+                    <div className="mt-1 text-xs text-[#737373]">
                       From: {t.user_email ?? t.user_name ?? "User"} ·{" "}
                       {new Date(t.created_at).toLocaleString()}
                     </div>
@@ -550,24 +550,24 @@ export function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-[#292929] bg-[#111111] p-5">
             {!selectedTicketId ? (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-[#737373]">
                 Select a ticket on the left to inspect its thread, update status, or reply.
               </p>
             ) : ticketDetailQuery.isLoading ? (
-              <div className="flex items-center gap-2 text-sm text-slate-500">
-                <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+              <div className="flex items-center gap-2 text-sm text-[#A3A3A3]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#F5F5F5]" />
                 Loading ticket thread...
               </div>
             ) : ticketDetailQuery.data ? (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-200 pb-3">
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#242424] pb-3">
                   <div>
-                    <div className="text-xs font-semibold text-indigo-700">
+                    <div className="text-xs font-semibold text-[#C9A66B]">
                       {ticketDetailQuery.data.ticket_number}
                     </div>
-                    <h3 className="text-base font-semibold text-slate-900">
+                    <h3 className="text-base font-semibold text-[#F5F5F5]">
                       {ticketDetailQuery.data.subject}
                     </h3>
                   </div>
@@ -581,7 +581,7 @@ export function AdminDashboardPage() {
                           status: e.target.value as TicketStatus,
                         })
                       }
-                      className="rounded border border-slate-300 px-2 py-1 text-xs"
+                      className="rounded-lg border border-[#292929] bg-[#191919] px-2 py-1 text-xs text-[#F5F5F5]"
                     >
                       <option value="Open">Open</option>
                       <option value="In Progress">In Progress</option>
@@ -598,7 +598,7 @@ export function AdminDashboardPage() {
                             assignedAdminId: currentUser.user_id,
                           })
                         }
-                        className="rounded border border-indigo-200 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-50"
+                        className="rounded-lg border border-[#292929] bg-[#171717] px-2.5 py-1 text-xs font-medium text-[#F5F5F5] hover:bg-[#202020]"
                       >
                         Assign to Me
                       </button>
@@ -610,23 +610,23 @@ export function AdminDashboardPage() {
                   {ticketDetailQuery.data.messages.map((m) => (
                     <div
                       key={m.message_id}
-                      className={`rounded-lg border p-3 text-xs ${
+                      className={`rounded-xl border p-3 text-xs ${
                         m.sender_role === "admin"
-                          ? "border-indigo-200 bg-indigo-50/50"
-                          : "border-slate-200 bg-slate-50"
+                          ? "border-[#333333] bg-[#191919]"
+                          : "border-[#242424] bg-[#0D0D0D]"
                       }`}
                     >
-                      <div className="flex justify-between font-semibold text-slate-700">
+                      <div className="flex justify-between font-semibold text-[#D4D4D4]">
                         <span>
                           {m.sender_name ?? m.sender_role} ({m.sender_role})
                         </span>
-                        <span className="font-normal text-slate-400">
+                        <span className="font-normal text-[#737373]">
                           {new Date(m.created_at).toLocaleString()}
                         </span>
                       </div>
-                      <p className="mt-1 whitespace-pre-wrap text-slate-800">{m.body}</p>
+                      <p className="mt-1 whitespace-pre-wrap text-[#D4D4D4]">{m.body}</p>
                       {m.attachment_file_name && (
-                        <div className="mt-1 text-[11px] text-indigo-700">
+                        <div className="mt-1 text-[11px] text-[#C9A66B]">
                           Attachment: {m.attachment_file_name}
                         </div>
                       )}
@@ -644,20 +644,20 @@ export function AdminDashboardPage() {
                       status: replyNextStatus,
                     });
                   }}
-                  className="space-y-2 border-t border-slate-200 pt-3"
+                  className="space-y-2 border-t border-[#242424] pt-3"
                 >
                   <textarea
                     rows={3}
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                     placeholder="Write official admin response..."
-                    className="w-full rounded-lg border border-slate-300 p-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-xl border border-[#292929] bg-[#191919] p-2.5 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#525252] focus:outline-none"
                   />
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <select
                       value={replyNextStatus}
                       onChange={(e) => setReplyNextStatus(e.target.value as TicketStatus)}
-                      className="rounded border border-slate-300 px-2.5 py-1.5 text-xs"
+                      className="rounded-lg border border-[#292929] bg-[#191919] px-2.5 py-1.5 text-xs text-[#F5F5F5]"
                     >
                       <option value="In Progress">Set Status: In Progress</option>
                       <option value="Waiting for User">Set Status: Waiting for User</option>
@@ -667,7 +667,7 @@ export function AdminDashboardPage() {
                     <button
                       type="submit"
                       disabled={ticketReplyMutation.isPending || !replyText.trim()}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                      className="ipr-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold disabled:opacity-50"
                     >
                       <Send className="h-3.5 w-3.5" />
                       Send Admin Reply
@@ -681,32 +681,32 @@ export function AdminDashboardPage() {
       )}
 
       {tab === "activity" && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <ClipboardCheck className="h-5 w-5 text-indigo-600" />
+        <div className="rounded-2xl border border-[#292929] bg-[#111111] p-5">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-[#F5F5F5]">
+            <ClipboardCheck className="h-5 w-5 text-[#C9A66B]" />
             Administrative Audit Trail
           </h2>
           {activityQuery.isLoading ? (
-            <div className="mt-4 flex items-center gap-2 text-sm text-slate-500">
-              <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
+            <div className="mt-4 flex items-center gap-2 text-sm text-[#A3A3A3]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#F5F5F5]" />
               Loading audit log...
             </div>
           ) : (activityQuery.data?.items ?? []).length === 0 ? (
-            <p className="mt-4 text-sm text-slate-500">No audit entries recorded yet.</p>
+            <p className="mt-4 text-sm text-[#737373]">No audit entries recorded yet.</p>
           ) : (
-            <div className="mt-4 divide-y divide-slate-100">
+            <div className="mt-4 divide-y divide-[#242424]">
               {(activityQuery.data?.items ?? []).map((entry) => (
                 <div key={entry.activity_id} className="flex flex-wrap justify-between gap-2 py-3 text-sm">
                   <div>
-                    <span className="rounded bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
+                    <span className="rounded border border-[#292929] bg-[#191919] px-2 py-0.5 text-xs font-semibold text-[#C9A66B]">
                       {entry.action}
                     </span>
-                    <span className="ml-2 text-slate-800">{entry.summary}</span>
-                    <div className="mt-0.5 text-xs text-slate-500">
+                    <span className="ml-2 text-[#F5F5F5]">{entry.summary}</span>
+                    <div className="mt-0.5 text-xs text-[#737373]">
                       Actor: {entry.actor_email ?? "System"} · Target: {entry.target_type}:{entry.target_id}
                     </div>
                   </div>
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-[#737373]">
                     {new Date(entry.created_at).toLocaleString()}
                   </span>
                 </div>

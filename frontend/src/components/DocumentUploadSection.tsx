@@ -24,7 +24,7 @@ const ALLOWED_EXT = [".pdf", ".docx", ".txt"];
 function StatusBadge({ status }: { status: ExtractionStatus }) {
   if (status === "completed") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
         <CheckCircle2 className="h-3.5 w-3.5" />
         Completed
       </span>
@@ -32,7 +32,7 @@ function StatusBadge({ status }: { status: ExtractionStatus }) {
   }
   if (status === "failed") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700">
+      <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-0.5 text-xs font-medium text-rose-300">
         <AlertCircle className="h-3.5 w-3.5" />
         Failed
       </span>
@@ -40,14 +40,14 @@ function StatusBadge({ status }: { status: ExtractionStatus }) {
   }
   if (status === "processing") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
+      <span className="inline-flex items-center gap-1 rounded-full border border-[#333333] bg-[#191919] px-2.5 py-0.5 text-xs font-medium text-[#C9A66B]">
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
         Processing
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+    <span className="inline-flex items-center gap-1 rounded-full border border-[#292929] bg-[#191919] px-2.5 py-0.5 text-xs font-medium text-[#A3A3A3]">
       <Clock className="h-3.5 w-3.5" />
       Pending
     </span>
@@ -110,16 +110,16 @@ export function DocumentUploadSection({
   };
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-2xl border border-[#292929] bg-[#111111] p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">Supporting Documents</h2>
-          <p className="text-xs text-slate-500">
+          <h2 className="text-lg font-semibold text-[#F5F5F5]">Supporting Documents</h2>
+          <p className="text-xs text-[#A3A3A3]">
             Upload PDF, DOCX, or TXT files (max 10 MB). Text is extracted automatically for review.
           </p>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+        <label className="ipr-btn-primary inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold">
           {uploadMutation.isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
@@ -139,21 +139,21 @@ export function DocumentUploadSection({
       {uploadError && (
         <div
           role="alert"
-          className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
         >
           {uploadError}
         </div>
       )}
 
       {uploadSuccess && (
-        <div className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
           {uploadSuccess}
         </div>
       )}
 
       <div className="mt-5 space-y-3">
         {documents.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">
+          <div className="rounded-xl border border-dashed border-[#2E2E2E] bg-[#0D0D0D] p-6 text-center text-sm text-[#A3A3A3]">
             No documents uploaded yet. Upload a technical specification, whitepaper, or notes file.
           </div>
         ) : (
@@ -162,20 +162,20 @@ export function DocumentUploadSection({
             return (
               <div
                 key={doc.document_id}
-                className="rounded-lg border border-slate-200 bg-slate-50/70 p-4"
+                className="rounded-xl border border-[#242424] bg-[#0D0D0D] p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <FileText className="mt-0.5 h-5 w-5 text-indigo-600" />
+                    <FileText className="mt-0.5 h-5 w-5 text-[#C9A66B]" />
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-medium text-slate-900">{doc.file_name}</span>
+                        <span className="font-medium text-[#F5F5F5]">{doc.file_name}</span>
                         <StatusBadge status={doc.extraction_status} />
                       </div>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-[#737373]">
                         {doc.file_type.toUpperCase()} • {(doc.file_size_bytes / 1024).toFixed(1)} KB
                         {doc.page_count ? ` • ${doc.page_count} page(s)` : ""} • SHA-256:{" "}
-                        <code className="rounded bg-slate-200/70 px-1 py-0.5 text-[11px]">
+                        <code className="rounded border border-[#292929] bg-[#171717] px-1.5 py-0.5 text-[11px] text-[#D4D4D4]">
                           {doc.sha256_checksum.slice(0, 12)}…
                         </code>
                       </p>
@@ -189,7 +189,7 @@ export function DocumentUploadSection({
                         onClick={() =>
                           setExpandedDocId(isExpanded ? null : doc.document_id)
                         }
-                        className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                        className="rounded-lg border border-[#292929] bg-[#171717] px-2.5 py-1 text-xs font-medium text-[#F5F5F5] hover:bg-[#202020]"
                       >
                         {isExpanded ? "Hide Extracted Text" : "View Extracted Text"}
                       </button>
@@ -199,7 +199,7 @@ export function DocumentUploadSection({
                       disabled={deleteMutation.isPending}
                       onClick={() => deleteMutation.mutate(doc.document_id)}
                       aria-label={`Delete ${doc.file_name}`}
-                      className="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-white px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50"
+                      className="inline-flex items-center gap-1 rounded-lg border border-rose-500/25 bg-rose-500/10 px-2.5 py-1 text-xs font-medium text-rose-200 hover:bg-rose-500/20"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       Delete
@@ -208,13 +208,13 @@ export function DocumentUploadSection({
                 </div>
 
                 {doc.extraction_error && (
-                  <p className="mt-2 rounded bg-rose-50 px-3 py-2 text-xs text-rose-800">
+                  <p className="mt-2 rounded-lg border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
                     <strong>Extraction error:</strong> {doc.extraction_error}
                   </p>
                 )}
 
                 {isExpanded && doc.extracted_text && (
-                  <pre className="mt-3 max-h-64 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-700">
+                  <pre className="mt-3 max-h-64 overflow-y-auto whitespace-pre-wrap rounded-xl border border-[#242424] bg-[#080808] p-3 text-xs text-[#D4D4D4]">
                     {doc.extracted_text}
                   </pre>
                 )}

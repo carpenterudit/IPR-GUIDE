@@ -46,12 +46,12 @@ function isSafeHttpUrl(raw?: string | null): raw is string {
 
 function ProviderStatusChip({ item }: { item: StandaloneProviderStatus }) {
   const styles: Record<StandaloneProviderStatus["status"], string> = {
-    success: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    empty: "border-slate-200 bg-slate-100 text-slate-700",
-    failed: "border-rose-200 bg-rose-50 text-rose-800",
-    rate_limited: "border-amber-200 bg-amber-50 text-amber-800",
-    disabled: "border-slate-200 bg-slate-50 text-slate-500",
-    timeout: "border-orange-200 bg-orange-50 text-orange-800",
+    success: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+    empty: "border-[#292929] bg-[#191919] text-[#A3A3A3]",
+    failed: "border-rose-500/30 bg-rose-500/10 text-rose-300",
+    rate_limited: "border-amber-500/30 bg-amber-500/10 text-amber-200",
+    disabled: "border-[#242424] bg-[#141414] text-[#737373]",
+    timeout: "border-amber-500/30 bg-amber-500/10 text-amber-200",
   };
 
   const renderIcon = () => {
@@ -86,10 +86,10 @@ function ProviderStatusChip({ item }: { item: StandaloneProviderStatus }) {
 function SearchResultCard({ item }: { item: StandaloneSearchResultItem }) {
   const bandClass =
     item.relevance_band === "High"
-      ? "border-indigo-200 bg-indigo-50 text-indigo-800"
+      ? "border-[#F5F5F5]/25 bg-[#F5F5F5] text-[#080808]"
       : item.relevance_band === "Moderate"
-      ? "border-sky-200 bg-sky-50 text-sky-800"
-      : "border-slate-200 bg-slate-100 text-slate-700";
+      ? "border-[#C9A66B]/30 bg-[#C9A66B]/15 text-[#F5C27A]"
+      : "border-[#292929] bg-[#191919] text-[#A3A3A3]";
 
   const providerLabel =
     item.source === "openalex"
@@ -105,24 +105,24 @@ function SearchResultCard({ item }: { item: StandaloneSearchResultItem }) {
       : item.source;
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-200">
+    <article className="rounded-2xl border border-[#292929] bg-[#111111] p-5 transition hover:border-[#3A3A3A]">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+          <span className="rounded-md border border-[#292929] bg-[#191919] px-2 py-0.5 text-xs font-semibold text-[#D4D4D4]">
             #{item.rank_order}
           </span>
           <span
             className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
               item.is_demo_data
-                ? "border-amber-200 bg-amber-50 text-amber-800"
-                : "border-sky-200 bg-sky-50 text-sky-800"
+                ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
+                : "border-[#333333] bg-[#191919] text-[#D4D4D4]"
             }`}
           >
             <BookOpen className="h-3 w-3" />
             {providerLabel}
             {item.is_demo_data ? " (Demo Data)" : ""}
           </span>
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium capitalize text-slate-700">
+          <span className="rounded-full border border-[#292929] bg-[#191919] px-2.5 py-0.5 text-[11px] font-medium capitalize text-[#D4D4D4]">
             {item.document_type.replace(/_/g, " ")}
           </span>
         </div>
@@ -132,9 +132,9 @@ function SearchResultCard({ item }: { item: StandaloneSearchResultItem }) {
         </div>
       </div>
 
-      <h2 className="mt-3 text-base font-semibold text-slate-900">{item.title}</h2>
+      <h2 className="mt-3 text-base font-semibold text-[#F5F5F5]">{item.title}</h2>
 
-      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#A3A3A3]">
         {item.authors.length > 0 && (
           <span>
             Authors: {item.authors.slice(0, 4).join(", ")}
@@ -147,24 +147,24 @@ function SearchResultCard({ item }: { item: StandaloneSearchResultItem }) {
       </div>
 
       {item.abstract ? (
-        <p className="mt-3 text-sm leading-relaxed text-slate-700 line-clamp-4">
+        <p className="mt-3 text-sm leading-relaxed text-[#D4D4D4] line-clamp-4">
           {item.abstract}
         </p>
       ) : (
-        <p className="mt-2.5 text-xs italic text-slate-400">
+        <p className="mt-2.5 text-xs italic text-[#737373]">
           Abstract not provided by upstream source.
         </p>
       )}
 
-      <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-xs text-slate-700">
-        <div className="font-medium text-slate-800">{item.score_explanation}</div>
-        <div className="mt-0.5 text-[11px] text-slate-500">{item.score_label}</div>
+      <div className="mt-3 rounded-xl border border-[#242424] bg-[#0C0C0C] p-3 text-xs text-[#A3A3A3]">
+        <div className="font-medium text-[#D4D4D4]">{item.score_explanation}</div>
+        <div className="mt-0.5 text-[11px] text-[#737373]">{item.score_label}</div>
         {item.matched_keywords.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
             {item.matched_keywords.map((kw) => (
               <span
                 key={kw}
-                className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700"
+                className="rounded border border-[#292929] bg-[#191919] px-2 py-0.5 text-[11px] font-medium text-[#D4D4D4]"
               >
                 {kw}
               </span>
@@ -178,7 +178,7 @@ function SearchResultCard({ item }: { item: StandaloneSearchResultItem }) {
           {item.metadata_limitations.map((lim) => (
             <span
               key={lim}
-              className="rounded border border-amber-200 bg-amber-50/70 px-2 py-0.5 text-[11px] text-amber-800"
+              className="rounded border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-200"
             >
               {lim}
             </span>
@@ -186,20 +186,20 @@ function SearchResultCard({ item }: { item: StandaloneSearchResultItem }) {
         </div>
       )}
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-xs text-slate-500">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#242424] pt-2.5 text-xs text-[#737373]">
         <span>Retrieved {new Date(item.retrieved_at).toLocaleString()}</span>
         {isSafeHttpUrl(item.source_url) ? (
           <a
             href={item.source_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-indigo-800"
+            className="inline-flex items-center gap-1 font-medium text-[#F5F5F5] hover:text-[#C9A66B]"
           >
             View Original Source
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         ) : (
-          <span className="italic text-slate-400">No valid external URL provided</span>
+          <span className="italic text-[#737373]">No valid external URL provided</span>
         )}
       </div>
     </article>
@@ -276,21 +276,21 @@ export function PatentSearchPage() {
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#171526]">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#F5F5F5]">
             Standalone Patent &amp; Research Search
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-[#A3A3A3]">
             Explore related patents and scholarly literature across OpenAlex, Crossref, arXiv, and
             the Demo Patent Corpus without creating an invention first.
           </p>
         </div>
       </div>
 
-      <section className="ipr-glass rounded-2xl p-6">
+      <section className="rounded-2xl border border-[#292929] bg-[#111111] p-6">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#7775E8]" />
+              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#737373]" />
               <label htmlFor="patent-search-input" className="sr-only">
                 Search technical keywords
               </label>
@@ -311,7 +311,7 @@ export function PatentSearchPage() {
                     setInputQuery("");
                     setValidationError(null);
                   }}
-                  className="absolute right-2.5 top-2.5 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                  className="absolute right-2.5 top-2.5 rounded p-0.5 text-[#737373] hover:bg-[#242424] hover:text-[#F5F5F5]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -319,14 +319,14 @@ export function PatentSearchPage() {
             </div>
 
             <div className="flex items-center gap-2">
-              <label htmlFor="search-limit" className="text-xs font-medium text-slate-600">
+              <label htmlFor="search-limit" className="text-xs font-medium text-[#A3A3A3]">
                 Per page
               </label>
               <select
                 id="search-limit"
                 value={limit}
                 onChange={(e) => setLimit(Number(e.target.value))}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm text-slate-800"
+                className="rounded-xl border border-[#292929] bg-[#191919] px-2.5 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
               >
                 <option value={10}>10</option>
                 <option value={20}>20</option>
@@ -336,7 +336,7 @@ export function PatentSearchPage() {
               <button
                 type="submit"
                 disabled={searchQuery.isFetching || !inputQuery.trim()}
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
+                className="ipr-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold disabled:opacity-50"
               >
                 {searchQuery.isFetching ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -348,28 +348,28 @@ export function PatentSearchPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#242424] pt-3">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <span className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                 Providers:
               </span>
               {PROVIDER_CHOICES.map((opt) => (
                 <label
                   key={opt.key}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-slate-700"
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#D4D4D4]"
                 >
                   <input
                     type="checkbox"
                     checked={selectedProviders.includes(opt.key)}
                     onChange={() => toggleProvider(opt.key)}
-                    className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                    className="rounded border-[#333333] bg-[#191919] text-[#F5F5F5] focus:ring-[#F5F5F5]"
                   />
                   {opt.label}
                 </label>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#737373]">
               <span>Examples:</span>
               {EXAMPLE_QUERIES.map((sample) => (
                 <button
@@ -379,7 +379,7 @@ export function PatentSearchPage() {
                     setInputQuery(sample);
                     runSearch(sample, 1);
                   }}
-                  className="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"
+                  className="rounded-md border border-[#292929] bg-[#191919] px-2 py-0.5 text-xs text-[#D4D4D4] transition hover:border-[#3A3A3A] hover:bg-[#202020] hover:text-[#F5F5F5]"
                 >
                   {sample}
                 </button>
@@ -388,8 +388,8 @@ export function PatentSearchPage() {
           </div>
         </form>
 
-        <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs text-amber-900">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+        <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#292929] bg-[#141414] px-3.5 py-2.5 text-xs text-[#A3A3A3]">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A66B]" />
           <span>
             {data?.legal_disclaimer ??
               "Preliminary keyword search results and algorithmic relevance estimates do not establish legal novelty, patentability, infringement, or freedom-to-operate."}
@@ -400,7 +400,7 @@ export function PatentSearchPage() {
       {(validationError || searchQuery.isError) && (
         <div
           role="alert"
-          className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+          className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200"
         >
           {validationError ??
             extractApiErrorMessage(searchQuery.error, "Standalone search failed.")}
@@ -408,12 +408,12 @@ export function PatentSearchPage() {
       )}
 
       {!submittedParams && !searchQuery.isFetching && (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <FileSearch className="mx-auto h-10 w-10 text-slate-400" />
-          <h2 className="mt-3 text-base font-semibold text-slate-900">
+        <div className="rounded-2xl border border-dashed border-[#2E2E2E] bg-[#111111] p-12 text-center">
+          <FileSearch className="mx-auto h-10 w-10 text-[#525252]" />
+          <h2 className="mt-3 text-base font-semibold text-[#F5F5F5]">
             Search Patents &amp; Academic Prior Art
           </h2>
-          <p className="mx-auto mt-1 max-w-lg text-sm text-slate-500">
+          <p className="mx-auto mt-1 max-w-lg text-sm text-[#A3A3A3]">
             Enter keywords above or pick an example query to retrieve normalized publications and
             demo patent records with transparent provider statuses.
           </p>
@@ -421,23 +421,23 @@ export function PatentSearchPage() {
       )}
 
       {searchQuery.isFetching && (
-        <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-14 text-sm text-slate-600">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+        <div className="flex items-center justify-center gap-2 rounded-2xl border border-[#292929] bg-[#111111] py-14 text-sm text-[#A3A3A3]">
+          <Loader2 className="h-5 w-5 animate-spin text-[#F5F5F5]" />
           Querying selected prior-art and research sources...
         </div>
       )}
 
       {!searchQuery.isFetching && data && (
         <div className="space-y-4">
-          <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <section className="rounded-2xl border border-[#292929] bg-[#111111] p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="text-sm text-slate-700">
-                Found <strong className="text-slate-900">{data.total}</strong> deduplicated result
+              <div className="text-sm text-[#A3A3A3]">
+                Found <strong className="text-[#F5F5F5]">{data.total}</strong> deduplicated result
                 {data.total === 1 ? "" : "s"} for{" "}
-                <span className="font-medium text-indigo-700">&ldquo;{data.query}&rdquo;</span>
+                <span className="font-medium text-[#F5F5F5]">&ldquo;{data.query}&rdquo;</span>
               </div>
               {data.total > 0 && (
-                <div className="text-xs text-slate-500">
+                <div className="text-xs text-[#737373]">
                   Page {data.page} of {data.total_pages}
                 </div>
               )}
@@ -452,7 +452,7 @@ export function PatentSearchPage() {
             )}
 
             {data.warnings.length > 0 && (
-              <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
                 <div className="font-semibold">Provider Notices:</div>
                 <ul className="mt-1 list-disc space-y-0.5 pl-4">
                   {data.warnings.map((w) => (
@@ -464,12 +464,12 @@ export function PatentSearchPage() {
           </section>
 
           {data.results.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
-              <FileSearch className="mx-auto h-10 w-10 text-slate-400" />
-              <h2 className="mt-3 text-base font-semibold text-slate-900">
+            <div className="rounded-2xl border border-dashed border-[#2E2E2E] bg-[#111111] p-12 text-center">
+              <FileSearch className="mx-auto h-10 w-10 text-[#525252]" />
+              <h2 className="mt-3 text-base font-semibold text-[#F5F5F5]">
                 No Matching Prior-Art Records Found
               </h2>
-              <p className="mx-auto mt-1 max-w-md text-sm text-slate-500">
+              <p className="mx-auto mt-1 max-w-md text-sm text-[#A3A3A3]">
                 The enabled providers returned zero records for &ldquo;{data.query}&rdquo;. Try
                 broader technical synonyms or enable additional providers above.
               </p>
@@ -486,24 +486,24 @@ export function PatentSearchPage() {
           )}
 
           {data.total > 0 && data.total_pages > 1 && (
-            <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm">
+            <div className="flex items-center justify-between rounded-2xl border border-[#292929] bg-[#111111] px-4 py-3 text-sm">
               <button
                 type="button"
                 disabled={data.page <= 1 || searchQuery.isFetching}
                 onClick={() => runSearch(data.query, data.page - 1)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#292929] bg-[#171717] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:bg-[#202020] disabled:opacity-50"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Previous
               </button>
-              <span className="text-xs text-slate-600">
+              <span className="text-xs text-[#A3A3A3]">
                 Page {data.page} of {data.total_pages}
               </span>
               <button
                 type="button"
                 disabled={!data.has_more || searchQuery.isFetching}
                 onClick={() => runSearch(data.query, data.page + 1)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#292929] bg-[#171717] px-3 py-1.5 text-xs font-medium text-[#F5F5F5] hover:bg-[#202020] disabled:opacity-50"
               >
                 Next
                 <ChevronRight className="h-4 w-4" />

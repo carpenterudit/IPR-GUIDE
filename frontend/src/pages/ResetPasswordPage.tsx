@@ -3,14 +3,15 @@ import { Link, Navigate, useSearchParams } from "react-router-dom";
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   Eye,
   EyeOff,
-  KeyRound,
   Loader2,
 } from "lucide-react";
 import { resetPassword } from "../api/authApi";
 import { extractApiErrorMessage } from "../api/client";
+import { AuthStudioShell } from "../components/auth/AuthStudioShell";
 import { RateLimitBanner } from "../components/RateLimitBanner";
 import { useAuth } from "../context/AuthContext";
 import { useRateLimitCooldown } from "../hooks/useRateLimitCooldown";
@@ -87,23 +88,22 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-12">
-      <div className="ipr-glass rounded-3xl p-8">
-        <div className="flex items-center gap-2.5 text-[#6555D9]">
-          <KeyRound className="h-5 w-5" />
-          <h1 className="text-xl font-bold text-[#171526]">Reset Password</h1>
-        </div>
-        <p className="mt-1.5 text-sm text-slate-600">
+    <AuthStudioShell>
+      <div>
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-[#F5F5F5] sm:text-[31px]">
+          Reset Password
+        </h1>
+        <p className="mt-1.5 text-[14px] text-[#A3A3A3]">
           Set a new password using a valid single-use reset token.
         </p>
 
         {!initialQueryToken && !successMessage && (
-          <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-100">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C27A]" />
             <span>
-              No <code>?token=...</code> query parameter was detected in the URL. Paste your reset
-              token below or{" "}
-              <Link to="/forgot-password" className="font-semibold underline">
+              No <code className="text-[#F5F5F5]">?token=...</code> query parameter was detected in
+              the URL. Paste your reset token below or{" "}
+              <Link to="/forgot-password" className="font-semibold text-[#F5F5F5] underline">
                 request a new reset token
               </Link>
               .
@@ -114,17 +114,18 @@ export function ResetPasswordPage() {
         <RateLimitBanner
           message={cooldown.rateLimitMessage}
           remainingSeconds={cooldown.remainingSeconds}
+          variant="dark"
         />
 
         {error && (
           <div
             role="alert"
-            className="mt-4 space-y-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
+            className="mt-4 space-y-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-200"
           >
             <p>{error}</p>
-            <p className="text-xs">
+            <p className="text-xs text-rose-200/80">
               Need a fresh token?{" "}
-              <Link to="/forgot-password" className="font-semibold underline">
+              <Link to="/forgot-password" className="font-semibold text-[#F5F5F5] underline">
                 Go to Forgot Password
               </Link>
             </p>
@@ -133,22 +134,26 @@ export function ResetPasswordPage() {
 
         {successMessage ? (
           <div className="mt-5 space-y-4">
-            <div className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm text-emerald-900">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+            <div className="flex items-start gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-3 text-sm text-emerald-100">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
               <span>{successMessage} All active sessions have been revoked.</span>
             </div>
             <Link
               to="/login"
-              className="flex w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+              className="ipr-auth-btn-primary group flex w-full items-center justify-center gap-2 px-4 text-[15px]"
             >
-              Sign In with New Password
+              <span>Sign In with New Password</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
         ) : (
-          <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-4">
+          <form onSubmit={(e) => void handleSubmit(e)} className="mt-6 space-y-4">
             {!initialQueryToken && (
               <div>
-                <label htmlFor="reset-token" className="block text-sm font-medium text-slate-700">
+                <label
+                  htmlFor="reset-token"
+                  className="mb-1.5 block text-[13px] font-medium text-[#E5E5E5]"
+                >
                   Reset Token
                 </label>
                 <input
@@ -161,16 +166,19 @@ export function ResetPasswordPage() {
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
                   placeholder="Paste single-use reset token"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="ipr-auth-input px-4"
                 />
               </div>
             )}
 
             <div>
-              <label htmlFor="reset-pw-new" className="block text-sm font-medium text-slate-700">
+              <label
+                htmlFor="reset-pw-new"
+                className="mb-1.5 block text-[13px] font-medium text-[#E5E5E5]"
+              >
                 New Password
               </label>
-              <div className="relative mt-1">
+              <div className="relative">
                 <input
                   id="reset-pw-new"
                   type={showNewPw ? "text" : "password"}
@@ -178,20 +186,21 @@ export function ResetPasswordPage() {
                   minLength={8}
                   maxLength={128}
                   autoComplete="new-password"
+                  placeholder="Enter a new password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 py-2 pl-3 pr-10 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="ipr-auth-input pl-4 pr-11"
                 />
                 <button
                   type="button"
                   aria-label={showNewPw ? "Hide new password" : "Show new password"}
                   onClick={() => setShowNewPw((v) => !v)}
-                  className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-[#737373] transition hover:text-[#F5F5F5]"
                 >
                   {showNewPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1.5 text-[12px] text-[#737373]">
                 8–128 characters with at least one letter and one number.
               </p>
             </div>
@@ -199,11 +208,11 @@ export function ResetPasswordPage() {
             <div>
               <label
                 htmlFor="reset-pw-confirm"
-                className="block text-sm font-medium text-slate-700"
+                className="mb-1.5 block text-[13px] font-medium text-[#E5E5E5]"
               >
                 Confirm New Password
               </label>
-              <div className="relative mt-1">
+              <div className="relative">
                 <input
                   id="reset-pw-confirm"
                   type={showConfirmPw ? "text" : "password"}
@@ -211,15 +220,16 @@ export function ResetPasswordPage() {
                   minLength={8}
                   maxLength={128}
                   autoComplete="new-password"
+                  placeholder="Re-enter your new password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 py-2 pl-3 pr-10 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="ipr-auth-input pl-4 pr-11"
                 />
                 <button
                   type="button"
                   aria-label={showConfirmPw ? "Hide confirm password" : "Show confirm password"}
                   onClick={() => setShowConfirmPw((v) => !v)}
-                  className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-[#737373] transition hover:text-[#F5F5F5]"
                 >
                   {showConfirmPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -229,32 +239,37 @@ export function ResetPasswordPage() {
             <button
               type="submit"
               disabled={submitting || cooldown.isCoolingDown}
-              className="ipr-btn-gradient flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
+              className="ipr-auth-btn-primary group flex w-full items-center justify-center gap-2 px-4 text-[15px] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-              {cooldown.isCoolingDown
-                ? `Try again in ${cooldown.remainingSeconds}s`
-                : "Reset Password"}
+              <span>
+                {cooldown.isCoolingDown
+                  ? `Try again in ${cooldown.remainingSeconds}s`
+                  : "Reset Password"}
+              </span>
+              {!submitting && !cooldown.isCoolingDown && (
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              )}
             </button>
           </form>
         )}
 
-        <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-600">
+        <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-[#A3A3A3]">
           <Link
             to="/login"
-            className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-indigo-800"
+            className="inline-flex items-center gap-1.5 font-medium text-[#F5F5F5] transition hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to Sign In
           </Link>
           <Link
             to="/forgot-password"
-            className="font-medium text-slate-700 hover:text-indigo-600"
+            className="text-[#A3A3A3] transition hover:text-[#F5F5F5]"
           >
             Forgot password?
           </Link>
         </div>
       </div>
-    </div>
+    </AuthStudioShell>
   );
 }

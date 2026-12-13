@@ -52,8 +52,8 @@ export function InventionDetailPage() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+      <div className="flex items-center justify-center gap-2 py-16 text-sm text-[#A3A3A3]">
+        <Loader2 className="h-5 w-5 animate-spin text-[#F5F5F5]" />
         Loading invention details...
       </div>
     );
@@ -62,7 +62,7 @@ export function InventionDetailPage() {
   if (isError || !data) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-12">
-        <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+        <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200">
           {extractApiErrorMessage(error, "Invention not found.")}
         </div>
       </div>
@@ -74,7 +74,7 @@ export function InventionDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           to="/inventions"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A3A3A3] transition hover:text-[#F5F5F5]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Inventions
@@ -83,7 +83,7 @@ export function InventionDetailPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to={`/inventions/${data.invention_id}/edit`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/85 px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-white"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#292929] bg-[#171717] px-3.5 py-2 text-sm font-semibold text-[#F5F5F5] transition hover:border-[#333333] hover:bg-[#202020]"
           >
             <Pencil className="h-4 w-4" />
             Edit
@@ -93,7 +93,7 @@ export function InventionDetailPage() {
               type="button"
               disabled={submitMutation.isPending}
               onClick={() => submitMutation.mutate()}
-              className="ipr-btn-gradient inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-50"
+              className="ipr-btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-50"
             >
               <Send className="h-4 w-4" />
               Mark Submitted
@@ -104,7 +104,7 @@ export function InventionDetailPage() {
               type="button"
               disabled={removeMutation.isPending}
               onClick={() => removeMutation.mutate(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50/80 px-3.5 py-2 text-sm font-semibold text-amber-800 transition hover:bg-amber-100"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3.5 py-2 text-sm font-semibold text-amber-200 transition hover:bg-amber-500/20"
             >
               <Archive className="h-4 w-4" />
               Archive
@@ -114,7 +114,7 @@ export function InventionDetailPage() {
             type="button"
             disabled={removeMutation.isPending}
             onClick={() => removeMutation.mutate(false)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-2 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/25 bg-rose-500/10 px-3.5 py-2 text-sm font-semibold text-rose-200 transition hover:bg-rose-500/20"
           >
             <Trash2 className="h-4 w-4" />
             Delete
@@ -123,7 +123,7 @@ export function InventionDetailPage() {
       </div>
 
       {actionError && (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
           {actionError}
         </div>
       )}
@@ -131,17 +131,17 @@ export function InventionDetailPage() {
       <section className="ipr-document-sheet rounded-2xl p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <span className="inline-block rounded-full bg-[#7775E8]/12 px-2.5 py-0.5 text-xs font-semibold capitalize text-[#6555D9]">
+            <span className="inline-block rounded-full border border-[#333333] bg-[#191919] px-2.5 py-0.5 text-xs font-semibold capitalize text-[#C9A66B]">
               {data.status}
             </span>
-            <h1 className="mt-2 text-2xl font-bold text-[#171526]">{data.title}</h1>
+            <h1 className="mt-2.5 text-2xl font-semibold tracking-tight text-[#F5F5F5]">{data.title}</h1>
             {data.technical_field && (
-              <p className="mt-1 text-sm text-slate-600">
-                Technical Field: <strong className="font-medium">{data.technical_field}</strong>
+              <p className="mt-1 text-sm text-[#A3A3A3]">
+                Technical Field: <strong className="font-medium text-[#F5F5F5]">{data.technical_field}</strong>
               </p>
             )}
           </div>
-          <div className="text-right text-xs text-slate-500">
+          <div className="text-right text-xs text-[#737373]">
             <div>Created: {new Date(data.created_at).toLocaleString()}</div>
             <div>Updated: {new Date(data.updated_at).toLocaleString()}</div>
           </div>
@@ -150,10 +150,10 @@ export function InventionDetailPage() {
         <div className="mt-6 grid gap-5">
           {data.problem_statement && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
                 Problem Statement
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-slate-800">
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">
                 {data.problem_statement}
               </p>
             </div>
@@ -161,10 +161,10 @@ export function InventionDetailPage() {
 
           {data.proposed_solution && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
                 Proposed Solution
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-slate-800">
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">
                 {data.proposed_solution}
               </p>
             </div>
@@ -172,10 +172,10 @@ export function InventionDetailPage() {
 
           {data.description && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
                 Detailed Description
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-slate-800">
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">
                 {data.description}
               </p>
             </div>
@@ -183,10 +183,10 @@ export function InventionDetailPage() {
 
           {data.key_features && data.key_features.length > 0 && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
                 Key Features
               </h2>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-slate-800">
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm text-[#D4D4D4]">
                 {data.key_features.map((feat, idx) => (
                   <li key={idx}>{feat}</li>
                 ))}
@@ -196,19 +196,19 @@ export function InventionDetailPage() {
 
           {data.advantages && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
                 Technical Advantages
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-slate-800">{data.advantages}</p>
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">{data.advantages}</p>
             </div>
           )}
 
           {data.existing_technology && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
                 Existing Technology / Background
               </h2>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-slate-800">
+              <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-[#D4D4D4]">
                 {data.existing_technology}
               </p>
             </div>
@@ -216,14 +216,14 @@ export function InventionDetailPage() {
 
           {data.keywords && data.keywords.length > 0 && (
             <div>
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#737373]">
                 Keywords
               </h2>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {data.keywords.map((kw, idx) => (
                   <span
                     key={idx}
-                    className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
+                    className="rounded-lg border border-[#292929] bg-[#191919] px-2.5 py-1 text-xs font-medium text-[#D4D4D4]"
                   >
                     {kw}
                   </span>

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
 import {
   Activity,
   BookOpen,
@@ -9,46 +8,55 @@ import {
   LifeBuoy,
   LogOut,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   ShieldCheck,
-  User,
+  UserCircle,
   X,
 } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { BrandLogo } from "./BrandLogo";
 
-export function Navbar() {
+interface NavbarProps {
+  collapsed?: boolean;
+  onToggleCollapse?: () => void;
+}
+
+export function Navbar({ collapsed = false, onToggleCollapse }: NavbarProps) {
   const { user, logout } = useAuth();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinkClass = (active: boolean) =>
-    `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-150 ${
+    `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
+      collapsed ? "lg:justify-center lg:px-2" : ""
+    } ${
       active
-        ? "bg-gradient-to-r from-[#7775E8] to-[#478BFA] text-white shadow-[0_8px_20px_-6px_rgba(101,214,232,0.5)]"
-        : "text-indigo-100/80 hover:bg-white/10 hover:text-white"
+        ? "border border-[#2E2E2E] bg-[#191919] text-[#F5F5F5] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+        : "border border-transparent text-[#A3A3A3] hover:bg-[#141414] hover:text-[#F5F5F5]"
     }`;
 
   if (!user) {
     return (
-      <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6">
-        <div className="ipr-glass mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5 sm:px-6">
-          <Link to="/" className="flex items-center gap-2">
-            <BrandLogo variant="light" />
+      <header className="sticky top-0 z-30 border-b border-[#292929] bg-[#080808]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+          <Link to="/login" className="shrink-0">
+            <BrandLogo variant="dark" />
           </Link>
-
-          <div className="flex items-center gap-2.5">
-            <Link
-              to="/forgot-password"
-              className="hidden rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-white/70 hover:text-[#27264D] sm:inline-flex"
-            >
-              Reset Password
-            </Link>
+          <div className="flex items-center gap-3">
             <Link
               to="/login"
-              className="ipr-btn-gradient rounded-xl px-4 py-2 text-sm font-semibold"
+              className="rounded-xl border border-[#292929] bg-[#111111] px-3.5 py-2 text-sm font-medium text-[#F5F5F5] transition hover:border-[#333333] hover:bg-[#191919]"
             >
               Sign In
+            </Link>
+            <Link
+              to="/register"
+              className="rounded-xl bg-[#F5F5F5] px-4 py-2 text-sm font-semibold text-[#080808] transition hover:bg-white"
+            >
+              Get Started
             </Link>
           </div>
         </div>
@@ -56,170 +64,287 @@ export function Navbar() {
     );
   }
 
-  return (
-    <>
-      {/* Mobile Top Bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#7775E8]/15 bg-[#25234A]/95 px-4 py-3 text-white backdrop-blur-md lg:hidden">
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileOpen}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white hover:bg-white/20"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+  const closeMobile = () => setMobileOpen(false);
 
-        <Link to="/" onClick={() => setMobileOpen(false)}>
-          <BrandLogo variant="dark" compact />
-        </Link>
+  const renderLabel = (label: string) => (
+    <span className={collapsed ? "lg:sr-only" : "truncate"}>{label}</span>
+  );
 
-        <Link
-          to="/profile"
-          onClick={() => setMobileOpen(false)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-indigo-100 hover:bg-white/20"
-          aria-label="Open profile"
-        >
-          <User className="h-4 w-4" />
-        </Link>
-      </header>
+  const renderGroupHeading = (title: string) => (
+    <p
+      className={`px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#737373] ${
+        collapsed ? "lg:sr-only" : ""
+      }`}
+    >
+      {title}
+    </p>
+  );
 
-      {/* Mobile Backdrop */}
-      {mobileOpen && (
-        <div
-          aria-hidden="true"
-          onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-[#171526]/55 backdrop-blur-xs lg:hidden"
-        />
-      )}
-
-      {/* Left Vertical Deep Indigo Sidebar */}
-      <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/10 bg-[#25234A] text-white shadow-2xl transition-transform duration-200 lg:translate-x-0 ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
-          <Link to="/" onClick={() => setMobileOpen(false)}>
-            <BrandLogo variant="dark" />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMobileOpen(false)}
-            aria-label="Close navigation menu"
-            className="rounded-lg p-1 text-indigo-200 hover:bg-white/10 lg:hidden"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        <nav
-          aria-label="Primary navigation"
-          className="flex-1 space-y-1 overflow-y-auto px-3.5 py-4"
-        >
+  const renderLinks = () => (
+    <nav aria-label="Primary navigation" className="flex flex-1 flex-col gap-5 overflow-y-auto pr-0.5">
+      <div>
+        {renderGroupHeading("Workspace")}
+        <div className="space-y-1">
           <Link
             to="/inventions"
-            onClick={() => setMobileOpen(false)}
+            title="Inventions"
+            onClick={closeMobile}
             className={navLinkClass(
-              location.pathname === "/" || location.pathname === "/inventions"
+              location.pathname === "/" ||
+                (location.pathname.startsWith("/inventions") &&
+                  location.pathname !== "/inventions/new")
             )}
           >
             <FolderKanban className="h-4 w-4 shrink-0" />
-            Inventions
+            {renderLabel("Inventions")}
           </Link>
+
           <Link
             to="/inventions/new"
-            onClick={() => setMobileOpen(false)}
+            title="New Invention"
+            onClick={closeMobile}
             className={navLinkClass(location.pathname === "/inventions/new")}
           >
             <FilePlus2 className="h-4 w-4 shrink-0" />
-            New Invention
+            {renderLabel("New Invention")}
           </Link>
+
           <Link
             to="/analyses"
-            onClick={() => setMobileOpen(false)}
+            title="Analyses"
+            onClick={closeMobile}
             className={navLinkClass(location.pathname.startsWith("/analyses"))}
           >
             <Activity className="h-4 w-4 shrink-0" />
-            Analyses
+            {renderLabel("Analyses")}
           </Link>
+        </div>
+      </div>
+
+      <div className="border-t border-[#1C1C1C] pt-4">
+        {renderGroupHeading("Research")}
+        <div className="space-y-1">
           <Link
             to="/search"
-            onClick={() => setMobileOpen(false)}
+            title="Patent Search"
+            onClick={closeMobile}
             className={navLinkClass(location.pathname.startsWith("/search"))}
           >
             <Search className="h-4 w-4 shrink-0" />
-            Patent Search
+            {renderLabel("Patent Search")}
           </Link>
+
           <Link
             to="/reports"
-            onClick={() => setMobileOpen(false)}
+            title="My Reports"
+            onClick={closeMobile}
             className={navLinkClass(location.pathname.startsWith("/reports"))}
           >
             <FileText className="h-4 w-4 shrink-0" />
-            My Reports
+            {renderLabel("My Reports")}
           </Link>
+        </div>
+      </div>
+
+      <div className="border-t border-[#1C1C1C] pt-4">
+        {renderGroupHeading("Knowledge & Help")}
+        <div className="space-y-1">
           <Link
             to="/learn"
-            onClick={() => setMobileOpen(false)}
+            title="Learn IPR"
+            onClick={closeMobile}
             className={navLinkClass(location.pathname.startsWith("/learn"))}
           >
             <BookOpen className="h-4 w-4 shrink-0" />
-            Learn IPR
+            {renderLabel("Learn IPR")}
           </Link>
+
           <Link
             to="/support"
-            onClick={() => setMobileOpen(false)}
+            title="Support"
+            onClick={closeMobile}
             className={navLinkClass(location.pathname.startsWith("/support"))}
           >
             <LifeBuoy className="h-4 w-4 shrink-0" />
-            Support
+            {renderLabel("Support")}
           </Link>
-          <Link
-            to="/profile"
-            onClick={() => setMobileOpen(false)}
-            className={navLinkClass(location.pathname.startsWith("/profile"))}
-          >
-            <User className="h-4 w-4 shrink-0" />
-            Profile
-          </Link>
-          {user.role === "admin" && (
+        </div>
+      </div>
+
+      {user.role === "admin" && (
+        <div className="border-t border-[#1C1C1C] pt-4">
+          {renderGroupHeading("Governance")}
+          <div className="space-y-1">
             <Link
               to="/admin"
-              onClick={() => setMobileOpen(false)}
+              title="Admin"
+              onClick={closeMobile}
               className={navLinkClass(location.pathname.startsWith("/admin"))}
             >
-              <ShieldCheck className="h-4 w-4 shrink-0" />
-              Admin
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#C9A66B]" />
+              {renderLabel("Admin")}
             </Link>
-          )}
-        </nav>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
 
-        <div className="border-t border-white/10 p-4 space-y-2.5 bg-[#1F1D3F]/70">
+  return (
+    <>
+      {/* Mobile top bar */}
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#292929] bg-[#0C0C0C]/95 px-4 py-3 text-[#F5F5F5] backdrop-blur-md lg:hidden">
+        <Link to="/inventions" className="shrink-0">
+          <BrandLogo variant="dark" compact />
+        </Link>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#292929] bg-[#171717] text-[#F5F5F5] transition hover:bg-[#202020]"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </header>
+
+      {/* Mobile drawer overlay */}
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-40 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
+          <div
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            onClick={closeMobile}
+            aria-hidden="true"
+          />
+          <aside className="relative z-50 flex h-full w-72 flex-col border-r border-[#292929] bg-[#0C0C0C] px-4 py-5 text-[#F5F5F5] shadow-2xl">
+            <div className="mb-6 flex items-center justify-between">
+              <Link to="/inventions" onClick={closeMobile}>
+                <BrandLogo variant="dark" />
+              </Link>
+              <button
+                type="button"
+                onClick={closeMobile}
+                aria-label="Close drawer"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#292929] bg-[#171717] text-[#A3A3A3] hover:text-[#F5F5F5]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            {renderLinks()}
+            <div className="mt-4 border-t border-[#1F1F1F] pt-4">
+              <Link
+                to="/profile"
+                onClick={closeMobile}
+                className={navLinkClass(location.pathname.startsWith("/profile"))}
+              >
+                <UserCircle className="h-4 w-4 shrink-0" />
+                <span className="truncate">Profile</span>
+              </Link>
+              <div className="mt-2 rounded-xl border border-[#242424] bg-[#111111] px-3 py-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold text-[#F5F5F5]">
+                      {user.name}
+                    </p>
+                    <p className="truncate text-[11px] uppercase tracking-wider text-[#737373]">
+                      {user.role}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMobile();
+                    void logout();
+                  }}
+                  className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-lg border border-[#292929] bg-[#171717] px-3 py-2 text-xs font-semibold text-[#F5F5F5] transition hover:bg-[#202020]"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Logout
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      )}
+
+      {/* Desktop Left Vertical Monochrome Sidebar */}
+      <aside
+        className={`fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-[#292929] bg-[#0C0C0C] py-5 text-[#F5F5F5] transition-[width,padding] duration-200 lg:flex ${
+          collapsed ? "w-[76px] px-2.5" : "w-64 px-4"
+        }`}
+      >
+        <div
+          className={`mb-6 flex items-center ${
+            collapsed ? "flex-col gap-3" : "justify-between px-1"
+          }`}
+        >
+          <Link to="/inventions" className="block" title="IPR Guide Workspace">
+            <BrandLogo variant="dark" compact={collapsed} />
+          </Link>
+          {onToggleCollapse && (
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#242424] bg-[#141414] text-[#A3A3A3] transition hover:border-[#333333] hover:text-[#F5F5F5]"
+            >
+              {collapsed ? (
+                <PanelLeftOpen className="h-4 w-4" />
+              ) : (
+                <PanelLeftClose className="h-4 w-4" />
+              )}
+            </button>
+          )}
+        </div>
+
+        {renderLinks()}
+
+        <div className="mt-4 space-y-2 border-t border-[#1C1C1C] pt-4">
           <Link
             to="/profile"
-            onClick={() => setMobileOpen(false)}
-            className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-indigo-100 transition hover:bg-white/10"
+            title="Profile"
+            className={navLinkClass(location.pathname.startsWith("/profile"))}
           >
-            <span className="flex min-w-0 items-center gap-2">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#7775E8] to-[#65D6E8] text-xs font-bold text-white">
-                {user.name.slice(0, 1).toUpperCase()}
-              </span>
-              <span className="truncate font-medium text-white">{user.name}</span>
-            </span>
-            <span className="shrink-0 rounded-md bg-white/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#65D6E8]">
-              {user.role}
-            </span>
+            <UserCircle className="h-4 w-4 shrink-0" />
+            {renderLabel("Profile")}
           </Link>
 
-          <button
-            type="button"
-            onClick={() => void logout()}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-medium text-indigo-100 transition hover:bg-rose-500/20 hover:border-rose-400/40 hover:text-white"
+          <div
+            className={`rounded-xl border border-[#242424] bg-[#111111] ${
+              collapsed ? "p-2 text-center" : "p-3"
+            }`}
           >
-            <LogOut className="h-4 w-4" />
-            Logout
-          </button>
+            {!collapsed && (
+              <div className="mb-2.5 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-semibold text-[#F5F5F5]">
+                    {user.name}
+                  </p>
+                  <p className="truncate text-[10px] font-medium uppercase tracking-[0.12em] text-[#737373]">
+                    {user.role}
+                  </p>
+                </div>
+                <span className="inline-flex shrink-0 items-center rounded-md border border-[#292929] bg-[#191919] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#A3A3A3]">
+                  {user.role}
+                </span>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={() => void logout()}
+              title="Logout"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#292929] bg-[#171717] px-3 py-2 text-xs font-semibold text-[#F5F5F5] transition hover:border-[#333333] hover:bg-[#202020]"
+            >
+              <LogOut className="h-3.5 w-3.5 shrink-0" />
+              <span className={collapsed ? "sr-only" : ""}>Logout</span>
+            </button>
+          </div>
         </div>
       </aside>
     </>

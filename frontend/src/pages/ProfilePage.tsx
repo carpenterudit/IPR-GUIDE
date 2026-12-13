@@ -160,8 +160,8 @@ export function ProfilePage() {
 
   if (profileQuery.isLoading) {
     return (
-      <div className="flex items-center justify-center gap-2 py-20 text-sm text-slate-500">
-        <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+      <div className="flex items-center justify-center gap-2 py-20 text-sm text-[#A3A3A3]">
+        <Loader2 className="h-5 w-5 animate-spin text-[#F5F5F5]" />
         Loading your account profile...
       </div>
     );
@@ -172,7 +172,7 @@ export function ProfilePage() {
       <div className="mx-auto max-w-3xl px-4 py-12">
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-800"
+          className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-5 text-sm text-rose-200"
         >
           {extractApiErrorMessage(profileQuery.error, "Failed to load profile.")}
         </div>
@@ -185,18 +185,18 @@ export function ProfilePage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Account Profile &amp; Security</h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#F5F5F5]">Account Profile &amp; Security</h1>
+        <p className="mt-1 text-sm text-[#A3A3A3]">
           View your account details, update profile preferences, and manage your password securely.
         </p>
       </div>
 
       {/* Profile Details & Edit Card */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <section className="rounded-2xl border border-[#292929] bg-[#111111] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#242424] pb-4">
           <div className="flex items-center gap-2.5">
-            <UserIcon className="h-5 w-5 text-indigo-600" />
-            <h2 className="text-lg font-semibold text-slate-900">Profile Details</h2>
+            <UserIcon className="h-5 w-5 text-[#C9A66B]" />
+            <h2 className="text-lg font-semibold text-[#F5F5F5]">Profile Details</h2>
           </div>
 
           {!isEditing && (
@@ -207,7 +207,7 @@ export function ProfilePage() {
                 setProfileError(null);
                 setIsEditing(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#292929] bg-[#171717] px-3.5 py-1.5 text-xs font-medium text-[#F5F5F5] hover:bg-[#202020]"
             >
               <Pencil className="h-3.5 w-3.5" />
               Edit Profile
@@ -218,9 +218,9 @@ export function ProfilePage() {
         {profileSuccess && (
           <div
             role="status"
-            className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-800"
+            className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-sm text-emerald-200"
           >
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
             <span>{profileSuccess}</span>
           </div>
         )}
@@ -228,7 +228,7 @@ export function ProfilePage() {
         {profileError && (
           <div
             role="alert"
-            className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
+            className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-200"
           >
             {profileError}
           </div>
@@ -236,63 +236,63 @@ export function ProfilePage() {
 
         {!isEditing ? (
           <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg bg-slate-50 p-3.5">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="rounded-xl border border-[#242424] bg-[#0D0D0D] p-3.5">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                 Full Name
               </dt>
-              <dd className="mt-1 text-sm font-medium text-slate-900">{profile.name}</dd>
+              <dd className="mt-1 text-sm font-medium text-[#F5F5F5]">{profile.name}</dd>
             </div>
 
-            <div className="rounded-lg bg-slate-50 p-3.5">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="rounded-xl border border-[#242424] bg-[#0D0D0D] p-3.5">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                 Email Address (Read-Only)
               </dt>
-              <dd className="mt-1 text-sm font-medium text-slate-900">{profile.email}</dd>
+              <dd className="mt-1 text-sm font-medium text-[#F5F5F5]">{profile.email}</dd>
             </div>
 
-            <div className="rounded-lg bg-slate-50 p-3.5">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="rounded-xl border border-[#242424] bg-[#0D0D0D] p-3.5">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                 User Category
               </dt>
-              <dd className="mt-1 text-sm font-medium capitalize text-slate-900">
+              <dd className="mt-1 text-sm font-medium capitalize text-[#F5F5F5]">
                 {profile.user_category}
               </dd>
             </div>
 
-            <div className="rounded-lg bg-slate-50 p-3.5">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="rounded-xl border border-[#242424] bg-[#0D0D0D] p-3.5">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                 Organization / University
               </dt>
-              <dd className="mt-1 text-sm font-medium text-slate-900">
+              <dd className="mt-1 text-sm font-medium text-[#F5F5F5]">
                 {profile.organization || "Not specified"}
               </dd>
             </div>
 
-            <div className="rounded-lg bg-slate-50 p-3.5">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="rounded-xl border border-[#242424] bg-[#0D0D0D] p-3.5">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                 Account Role
               </dt>
-              <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium uppercase text-slate-900">
-                <ShieldCheck className="h-4 w-4 text-indigo-600" />
+              <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium uppercase text-[#F5F5F5]">
+                <ShieldCheck className="h-4 w-4 text-[#C9A66B]" />
                 {profile.role}
               </dd>
             </div>
 
-            <div className="rounded-lg bg-slate-50 p-3.5">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <div className="rounded-xl border border-[#242424] bg-[#0D0D0D] p-3.5">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-[#737373]">
                 Account Status &amp; Created
               </dt>
-              <dd className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-900">
+              <dd className="mt-1 flex flex-wrap items-center gap-2 text-sm text-[#F5F5F5]">
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                     profile.is_active
-                      ? "bg-emerald-100 text-emerald-800"
-                      : "bg-rose-100 text-rose-800"
+                      ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                      : "border border-rose-500/30 bg-rose-500/10 text-rose-300"
                   }`}
                 >
                   {profile.is_active ? "Active" : "Inactive"}
                 </span>
-                <span className="text-xs text-slate-500">
+                <span className="text-xs text-[#737373]">
                   Joined {new Date(profile.created_at).toLocaleDateString()}
                 </span>
               </dd>
@@ -302,7 +302,7 @@ export function ProfilePage() {
           <form onSubmit={handleProfileSave} className="mt-5 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="profile-name" className="block text-sm font-medium text-slate-700">
+                <label htmlFor="profile-name" className="block text-sm font-medium text-[#D4D4D4]">
                   Full Name
                 </label>
                 <input
@@ -313,12 +313,12 @@ export function ProfilePage() {
                   maxLength={120}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label htmlFor="profile-email" className="block text-sm font-medium text-slate-700">
+                <label htmlFor="profile-email" className="block text-sm font-medium text-[#D4D4D4]">
                   Email Address (Read-Only)
                 </label>
                 <input
@@ -326,14 +326,14 @@ export function ProfilePage() {
                   type="email"
                   disabled
                   value={profile.email}
-                  className="mt-1 w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-500"
+                  className="mt-1 w-full cursor-not-allowed rounded-xl border border-[#242424] bg-[#0D0D0D] px-3 py-2 text-sm text-[#737373]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="profile-category"
-                  className="block text-sm font-medium text-slate-700"
+                  className="block text-sm font-medium text-[#D4D4D4]"
                 >
                   User Category
                 </label>
@@ -341,7 +341,7 @@ export function ProfilePage() {
                   id="profile-category"
                   value={userCategory}
                   onChange={(e) => setUserCategory(e.target.value as UserCategory)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
                 >
                   <option value="inventor">Inventor</option>
                   <option value="student">Student</option>
@@ -351,7 +351,7 @@ export function ProfilePage() {
               </div>
 
               <div>
-                <label htmlFor="profile-org" className="block text-sm font-medium text-slate-700">
+                <label htmlFor="profile-org" className="block text-sm font-medium text-[#D4D4D4]">
                   Organization / University
                 </label>
                 <input
@@ -361,7 +361,7 @@ export function ProfilePage() {
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
                   placeholder="Optional affiliation"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#292929] bg-[#191919] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
                 />
               </div>
             </div>
@@ -370,7 +370,7 @@ export function ProfilePage() {
               <button
                 type="submit"
                 disabled={updateMutation.isPending}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="ipr-btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold disabled:opacity-50"
               >
                 {updateMutation.isPending ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -383,7 +383,7 @@ export function ProfilePage() {
                 type="button"
                 disabled={updateMutation.isPending}
                 onClick={handleCancelEdit}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#292929] bg-[#171717] px-4 py-2 text-sm font-medium text-[#D4D4D4] hover:bg-[#202020]"
               >
                 <X className="h-4 w-4" />
                 Cancel
@@ -394,12 +394,12 @@ export function ProfilePage() {
       </section>
 
       {/* Change Password Card */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-          <KeyRound className="h-5 w-5 text-indigo-600" />
+      <section className="rounded-2xl border border-[#292929] bg-[#111111] p-6">
+        <div className="flex items-center gap-2.5 border-b border-[#242424] pb-4">
+          <KeyRound className="h-5 w-5 text-[#C9A66B]" />
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Change Password</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-lg font-semibold text-[#F5F5F5]">Change Password</h2>
+            <p className="text-xs text-[#737373]">
               Updating your password revokes active refresh-token sessions and requires signing in
               again.
             </p>
@@ -407,8 +407,8 @@ export function ProfilePage() {
         </div>
 
         {passwordSuccess && (
-          <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-800">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" />
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-sm text-emerald-200">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
             <span>{passwordSuccess}</span>
           </div>
         )}
@@ -416,7 +416,7 @@ export function ProfilePage() {
         {passwordError && (
           <div
             role="alert"
-            className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800"
+            className="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-200"
           >
             {passwordError}
           </div>
@@ -424,7 +424,7 @@ export function ProfilePage() {
 
         <form onSubmit={handlePasswordSubmit} className="mt-5 max-w-lg space-y-4">
           <div>
-            <label htmlFor="pw-current" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="pw-current" className="block text-sm font-medium text-[#D4D4D4]">
               Current Password
             </label>
             <div className="relative mt-1">
@@ -435,13 +435,13 @@ export function ProfilePage() {
                 autoComplete="current-password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 py-2 pl-3 pr-10 text-sm focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#292929] bg-[#191919] py-2 pl-3 pr-10 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
               />
               <button
                 type="button"
                 aria-label={showCurrentPw ? "Hide current password" : "Show current password"}
                 onClick={() => setShowCurrentPw((v) => !v)}
-                className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                className="absolute right-2.5 top-2.5 text-[#737373] hover:text-[#F5F5F5]"
               >
                 {showCurrentPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -449,7 +449,7 @@ export function ProfilePage() {
           </div>
 
           <div>
-            <label htmlFor="pw-new" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="pw-new" className="block text-sm font-medium text-[#D4D4D4]">
               New Password
             </label>
             <div className="relative mt-1">
@@ -462,24 +462,24 @@ export function ProfilePage() {
                 autoComplete="new-password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 py-2 pl-3 pr-10 text-sm focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#292929] bg-[#191919] py-2 pl-3 pr-10 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
               />
               <button
                 type="button"
                 aria-label={showNewPw ? "Hide new password" : "Show new password"}
                 onClick={() => setShowNewPw((v) => !v)}
-                className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                className="absolute right-2.5 top-2.5 text-[#737373] hover:text-[#F5F5F5]"
               >
                 {showNewPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#737373]">
               8–128 characters with at least one letter and one number.
             </p>
           </div>
 
           <div>
-            <label htmlFor="pw-confirm" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="pw-confirm" className="block text-sm font-medium text-[#D4D4D4]">
               Confirm New Password
             </label>
             <div className="relative mt-1">
@@ -492,13 +492,13 @@ export function ProfilePage() {
                 autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 py-2 pl-3 pr-10 text-sm focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#292929] bg-[#191919] py-2 pl-3 pr-10 text-sm text-[#F5F5F5] focus:border-[#525252] focus:outline-none"
               />
               <button
                 type="button"
                 aria-label={showConfirmPw ? "Hide confirm password" : "Show confirm password"}
                 onClick={() => setShowConfirmPw((v) => !v)}
-                className="absolute right-2.5 top-2 text-slate-400 hover:text-slate-600"
+                className="absolute right-2.5 top-2.5 text-[#737373] hover:text-[#F5F5F5]"
               >
                 {showConfirmPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -508,7 +508,7 @@ export function ProfilePage() {
           <button
             type="submit"
             disabled={passwordMutation.isPending}
-            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
+            className="ipr-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
           >
             {passwordMutation.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
             Update Password

@@ -1,8 +1,8 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { CheckCircle2, Eye, EyeOff, Loader2, Lock } from "lucide-react";
+import { ArrowRight, CheckCircle2, Eye, EyeOff, Loader2 } from "lucide-react";
 import { extractApiErrorMessage } from "../api/client";
-import { AuthShowcaseHero } from "../components/AuthShowcaseHero";
+import { AuthStudioShell } from "../components/auth/AuthStudioShell";
 import { RateLimitBanner } from "../components/RateLimitBanner";
 import { useAuth } from "../context/AuthContext";
 import { useRateLimitCooldown } from "../hooks/useRateLimitCooldown";
@@ -24,6 +24,11 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: "login" | "r
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const cooldown = useRateLimitCooldown();
+
+  useEffect(() => {
+    setMode(initialMode);
+    setError(null);
+  }, [initialMode]);
 
   if (user) {
     return <Navigate to="/inventions" replace />;
@@ -56,205 +61,219 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: "login" | "r
     }
   };
 
+  const switchMode = (nextMode: "login" | "register") => {
+    setMode(nextMode);
+    setError(null);
+    cooldown.clearRateLimit();
+  };
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
-      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="order-2 lg:order-1 lg:col-span-7">
-          <AuthShowcaseHero />
-        </div>
+    <AuthStudioShell>
+      <div>
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-[#F5F5F5] sm:text-[31px]">
+          {mode === "login" ? "Welcome back." : "Create account"}
+        </h1>
+        <p className="mt-1.5 text-[14px] text-[#A3A3A3]">
+          {mode === "login"
+            ? "Sign in to your research workspace."
+            : "Register as an inventor, student, researcher, or startup."}
+        </p>
 
-        <div className="order-1 lg:order-2 lg:col-span-5">
-          <div className="ipr-glass rounded-3xl p-7 sm:p-8">
-            <div className="flex items-center gap-2.5 text-[#6555D9]">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#7775E8]/20 to-[#65D6E8]/20 text-[#6555D9]">
-                <Lock className="h-4 w-4" />
-              </span>
-              <h1 className="text-xl font-bold text-[#171526]">
-                {mode === "login" ? "Sign in to IPR Guide" : "Create your IPR Guide account"}
-              </h1>
-            </div>
-            <p className="mt-1.5 text-sm text-slate-600">
-              {mode === "login"
-                ? "Access your invention drafts, uploaded documents, and preliminary research workspace."
-                : "Register as an inventor, student, researcher, or startup."}
-            </p>
+        {routeNotice && (
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-sm text-emerald-200">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+            <span>{routeNotice}</span>
+          </div>
+        )}
 
-            <div className="mt-5 grid grid-cols-2 rounded-xl bg-[#27264D]/5 p-1 text-sm font-semibold">
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("login");
-                  setError(null);
-                  cooldown.clearRateLimit();
-                }}
-                className={`rounded-lg py-1.5 transition ${
-                  mode === "login"
-                    ? "bg-white text-[#27264D] shadow-sm"
-                    : "text-slate-600 hover:text-[#27264D]"
-                }`}
-              >
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("register");
-                  setError(null);
-                  cooldown.clearRateLimit();
-                }}
-                className={`rounded-lg py-1.5 transition ${
-                  mode === "register"
-                    ? "bg-white text-[#27264D] shadow-sm"
-                    : "text-slate-600 hover:text-[#27264D]"
-                }`}
-              >
-                Register
-              </button>
-            </div>
+        <RateLimitBanner
+          message={cooldown.rateLimitMessage}
+          remainingSeconds={cooldown.remainingSeconds}
+          variant="dark"
+        />
 
-            {routeNotice && (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2.5 text-sm text-emerald-900">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-                <span>{routeNotice}</span>
-              </div>
-            )}
+        {error && (
+          <div
+            role="alert"
+            className="mt-4 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-200"
+          >
+            {error}
+          </div>
+        )}
 
-            <RateLimitBanner
-              message={cooldown.rateLimitMessage}
-              remainingSeconds={cooldown.remainingSeconds}
-            />
-
-            {error && (
-              <div
-                role="alert"
-                className="mt-4 rounded-xl border border-rose-200 bg-rose-50/95 px-3.5 py-2.5 text-sm text-rose-800"
-              >
-                {error}
-              </div>
-            )}
-
-            <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-4">
-              {mode === "register" && (
-                <>
-                  <div>
-                    <label htmlFor="auth-name" className="block text-sm font-medium text-[#27264D]">
-                      Full Name
-                    </label>
-                    <input
-                      id="auth-name"
-                      type="text"
-                      required
-                      minLength={2}
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="ipr-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div>
-                      <label htmlFor="auth-cat" className="block text-sm font-medium text-[#27264D]">
-                        Role / Category
-                      </label>
-                      <select
-                        id="auth-cat"
-                        value={userCategory}
-                        onChange={(e) => setUserCategory(e.target.value as UserCategory)}
-                        className="ipr-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
-                      >
-                        <option value="student">Student</option>
-                        <option value="inventor">Inventor</option>
-                        <option value="researcher">Researcher</option>
-                        <option value="startup">Startup</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="auth-org" className="block text-sm font-medium text-[#27264D]">
-                        Organization
-                      </label>
-                      <input
-                        id="auth-org"
-                        type="text"
-                        value={organization}
-                        onChange={(e) => setOrganization(e.target.value)}
-                        className="ipr-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
-                      />
-                    </div>
-                  </div>
-                </>
-              )}
-
+        <form onSubmit={(e) => void handleSubmit(e)} className="mt-6 space-y-4">
+          {mode === "register" && (
+            <>
               <div>
-                <label htmlFor="auth-email" className="block text-sm font-medium text-[#27264D]">
-                  Email Address
+                <label
+                  htmlFor="auth-name"
+                  className="mb-1.5 block text-[13px] font-medium text-[#E5E5E5]"
+                >
+                  Full Name
                 </label>
                 <input
-                  id="auth-email"
-                  type="email"
+                  id="auth-name"
+                  type="text"
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="ipr-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
+                  minLength={2}
+                  autoComplete="name"
+                  placeholder="Dr. Ada Lovelace"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="ipr-auth-input px-4"
                 />
               </div>
 
-              <div>
-                <div className="flex items-center justify-between">
-                  <label htmlFor="auth-password" className="block text-sm font-medium text-[#27264D]">
-                    Password
-                  </label>
-                  {mode === "login" && (
-                    <Link
-                      to="/forgot-password"
-                      className="text-xs font-semibold text-[#6555D9] hover:text-[#478BFA]"
-                    >
-                      Forgot password?
-                    </Link>
-                  )}
-                </div>
-                <div className="relative mt-1">
-                  <input
-                    id="auth-password"
-                    type={showPassword ? "text" : "password"}
-                    required
-                    minLength={8}
-                    autoComplete={mode === "login" ? "current-password" : "new-password"}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    className="ipr-input w-full rounded-xl py-2 pl-3 pr-10 text-sm"
-                  />
-                  <button
-                    type="button"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                    onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-2.5 top-2.5 text-slate-400 hover:text-[#6555D9]"
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="auth-cat"
+                    className="mb-1.5 block text-[13px] font-medium text-[#E5E5E5]"
                   >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
+                    Role / Category
+                  </label>
+                  <select
+                    id="auth-cat"
+                    value={userCategory}
+                    onChange={(e) => setUserCategory(e.target.value as UserCategory)}
+                    className="ipr-auth-input ipr-auth-select px-3.5"
+                  >
+                    <option value="student">Student</option>
+                    <option value="inventor">Inventor</option>
+                    <option value="researcher">Researcher</option>
+                    <option value="startup">Startup</option>
+                  </select>
                 </div>
-                {mode === "register" && (
-                  <p className="mt-1 text-xs text-slate-500">
-                    Minimum 8 characters with at least one letter and one number.
-                  </p>
-                )}
+                <div>
+                  <label
+                    htmlFor="auth-org"
+                    className="mb-1.5 block text-[13px] font-medium text-[#E5E5E5]"
+                  >
+                    Organization
+                  </label>
+                  <input
+                    id="auth-org"
+                    type="text"
+                    autoComplete="organization"
+                    placeholder="Institution or lab"
+                    value={organization}
+                    onChange={(e) => setOrganization(e.target.value)}
+                    className="ipr-auth-input px-4"
+                  />
+                </div>
               </div>
+            </>
+          )}
 
-              <button
-                type="submit"
-                disabled={submitting || cooldown.isCoolingDown}
-                className="ipr-btn-gradient flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-50"
-              >
-                {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                {cooldown.isCoolingDown
-                  ? `Try again in ${cooldown.remainingSeconds}s`
-                  : mode === "login"
-                  ? "Sign In"
-                  : "Create Account"}
-              </button>
-            </form>
+          <div>
+            <label
+              htmlFor="auth-email"
+              className="mb-1.5 block text-[13px] font-medium text-[#E5E5E5]"
+            >
+              Email address
+            </label>
+            <input
+              id="auth-email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="name@institution.edu"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="ipr-auth-input px-4"
+            />
           </div>
+
+          <div>
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <label
+                htmlFor="auth-password"
+                className="block text-[13px] font-medium text-[#E5E5E5]"
+              >
+                Password
+              </label>
+              {mode === "login" && (
+                <Link
+                  to="/forgot-password"
+                  className="text-[12.5px] font-normal text-[#A3A3A3] transition hover:text-[#F5F5F5]"
+                >
+                  Forgot password?
+                </Link>
+              )}
+            </div>
+            <div className="relative">
+              <input
+                id="auth-password"
+                type={showPassword ? "text" : "password"}
+                required
+                minLength={8}
+                autoComplete={mode === "login" ? "current-password" : "new-password"}
+                placeholder={mode === "login" ? "Enter your password" : "Create a strong password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="ipr-auth-input pl-4 pr-11"
+              />
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-[#737373] transition hover:text-[#F5F5F5]"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            {mode === "register" && (
+              <p className="mt-1.5 text-[12px] text-[#737373]">
+                Minimum 8 characters with at least one letter and one number.
+              </p>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            disabled={submitting || cooldown.isCoolingDown}
+            className="ipr-auth-btn-primary group mt-2 flex w-full items-center justify-center gap-2 px-4 text-[15px] disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+            <span>
+              {cooldown.isCoolingDown
+                ? `Try again in ${cooldown.remainingSeconds}s`
+                : mode === "login"
+                ? "Sign in"
+                : "Create Account"}
+            </span>
+            {!submitting && !cooldown.isCoolingDown && (
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            )}
+          </button>
+        </form>
+
+        <div className="mt-6 text-center text-[13px] text-[#A3A3A3]">
+          {mode === "login" ? (
+            <>
+              Don&apos;t have an account?{" "}
+              <button
+                type="button"
+                onClick={() => switchMode("register")}
+                className="font-semibold text-[#F5F5F5] transition hover:underline"
+              >
+                Create an account
+              </button>
+            </>
+          ) : (
+            <>
+              Already have an account?{" "}
+              <button
+                type="button"
+                onClick={() => switchMode("login")}
+                className="font-semibold text-[#F5F5F5] transition hover:underline"
+              >
+                Sign in
+              </button>
+            </>
+          )}
         </div>
       </div>
-    </div>
+    </AuthStudioShell>
   );
 }
